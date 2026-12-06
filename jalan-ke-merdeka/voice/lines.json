@@ -1,0 +1,12 @@
+[
+ {"id": "v01", "text": "Tanah Melayu, 1946.", "say": "Tanah Melayu, seribu sembilan ratus empat puluh enam.", "rate": "+2%"},
+ {"id": "v02", "text": "British memperkenalkan Malayan Union. Kuasa raja-raja Melayu dilucutkan.", "rate": "+4%"},
+ {"id": "v03", "text": "Rakyat bangkit. Bantahan merebak dari kampung ke kampung.", "rate": "+2%"},
+ {"id": "v04", "text": "UMNO ditubuhkan. Malayan Union akhirnya dibubarkan.", "rate": "+2%"},
+ {"id": "v05", "text": "Merdeka perlukan semua: Melayu, Cina dan India berpimpin tangan.", "rate": "+2%"},
+ {"id": "v06", "text": "Perikatan menang 51 daripada 52 kerusi.", "say": "Perikatan menang lima puluh satu daripada lima puluh dua kerusi.", "rate": "+4%"},
+ {"id": "v07", "text": "31 Ogos 1957. Tunku Abdul Rahman melaungkan:", "say": "Tiga puluh satu Ogos, sembilan belas lima puluh tujuh. Tunku Abdul Rahman melaungkan:", "rate": "+0%"},
+ {"id": "v08", "text": "Merdeka!", "say": "Merdeka!", "rate": "-10%", "pitch": "+4Hz"},
+ {"id": "v09", "text": "Enam tahun kemudian, rantai itu menyeberangi laut.", "rate": "+2%"},
+ {"id": "v10", "text": "Sabah, Sarawak dan Singapura bersama: lahirlah Malaysia.", "rate": "-2%"}
+]
