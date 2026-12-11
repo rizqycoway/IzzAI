@@ -163,7 +163,25 @@ Semakan audio dengan Earshot: tahap "launch-grade", 21/23 ukuran dalam julat yan
 - Stereo agak sempit, kerana suara di tengah sepanjang masa.
 - Bes rendah nipis, yang biasa untuk dokumentari berarasi.
 
-**Jika mahu guna muzik pihak ketiga:** cari muzik tanpa royalti bertema "documentary", "gamelan ambient" atau "Southeast Asian strings", tempo 70–90 BPM, tanpa vokal. Contohnya dari YouTube Audio Library atau pustaka bunyi dalam TikTok/CapCut.
+### Muzik semasa (versi Openverse)
+
+Video sekarang guna lagu daripada Openverse, menggantikan muzik gubahan di atas. Muzik gubahan masih boleh dibuat semula: jalankan `mix.py` tanpa `MUSIC_FILE`.
+
+- **Lagu:** "Cinematic Documentary Ambient" oleh **UNIVERSFIELD**
+- **Sumber:** [Freesound #711635](https://freesound.org/people/UNIVERSFIELD/sounds/711635) (dijumpai melalui Openverse)
+- **Lesen:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Boleh guna untuk komersial, tetapi **wajib kredit**.
+- **Bahagian yang diguna:** 60 saat terakhir lagu, supaya video berakhir pada penamat muzik. Fade in 1 s, kemudian direndahkan di bawah suara seperti sebelum ini.
+
+**Kredit untuk kapsyen TikTok/Reels/Shorts:**
+
+```
+Muzik: "Cinematic Documentary Ambient" oleh UNIVERSFIELD (freesound.org/s/711635), CC BY 4.0
+```
+
+Calon lain yang dinilai dengan Earshot:
+- "A Calm Soulful Atmosphere For A Documentary Film" (UNIVERSFIELD, 88 s): lebih sayu.
+- "Piano for Documentaries" (Fabio_Martinez, CC0): piano sedih, tak perlu kredit.
+- "vision – ambient gamelan" (thatjeffcarter, CC BY): berbunyi seperti mangkuk nyanyi (singing bowl).
 
 ---
 

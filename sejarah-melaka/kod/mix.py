@@ -109,6 +109,13 @@ centred = harp - 0  # placeholder
 musicL = harpL + pad * 1.0 + mono_rest
 musicR = np.where(harpR != 0, harpR, harpL) + padR * 1.0 + mono_rest
 music = (musicL + musicR) / 2
+MUSIC_FILE = os.environ.get('MUSIC_FILE')
+if MUSIC_FILE:   # Openverse track: use its last 60 s so the film ends on the music's own ending
+    tr, tsr = sf.read(MUSIC_FILE, dtype='float32', always_2d=True)
+    if tr.shape[1] == 1: tr = np.repeat(tr, 2, 1)
+    tr = np.stack([librosa.resample(tr[:, c], orig_sr=tsr, target_sr=SR) for c in (0, 1)], 1)
+    tr = tr[-N:] if len(tr) >= N else np.r_[tr, np.zeros((N - len(tr), 2), np.float32)]
+    musicL, musicR = tr[:, 0].copy(), tr[:, 1].copy()
 # fades 1 s in, 1.5 s out
 for m_ in (musicL, musicR): m_[:SR] *= np.linspace(0, 1, SR); m_[-int(1.5 * SR):] *= np.linspace(1, 0, int(1.5 * SR))
 music = (musicL + musicR) / 2
