@@ -576,7 +576,7 @@ def frame(a, t):
     draw_subs(ctx, a, t)
     # gentle fade from/to paper at the very ends
     f = max(1 - prog(t, 0, 0.25), prog(t, DUR - 0.35, DUR))
-    if f > 0: ctx.set_source_rgba(*rgb(PAPER, f * 0.9)); ctx.paint()
+    if f > 0: ctx.set_source_rgba(1, 1, 1, f * 0.9); ctx.paint()
     s.flush()
     return s
 

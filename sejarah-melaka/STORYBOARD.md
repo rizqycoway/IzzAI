@@ -1,7 +1,7 @@
 # SEJARAH MELAKA: Dari Perkampungan Kecil ke Pelabuhan Terkenal Dunia
 
 Motion design documentary · 60 s tepat · 1080 × 1920 (9:16) · 30 fps · Bahasa Melayu
-Gaya: kertas lama krim, keratan kertas (paper cut-out), peta lama, kolaj foto bertampal pita, cop tarikh merah.
+Gaya: latar kertas grid putih, kad kertas lama krim, keratan kertas (paper cut-out), peta lama, kolaj foto bertampal pita, cop tarikh merah.
 Warna utama: hitam `#1D1611`, coklat `#6B4423`, kuning mustard `#D6A01E`, merah `#AA261E`, krim `#F3E8CC`.
 
 **Fail video:** `sejarah_melaka.mp4` (H.264 + AAC, -14 LUFS, puncak -1.4 dBTP)

@@ -243,22 +243,14 @@ def warm(im, amt=0.35, contrast=1.0):
 
 
 def background(seed=11):
-    w, h = W * 2, H * 2
-    base = np.zeros((h, w, 3), np.float32); base[:] = (242, 226, 186)
-    t = paper_tex(w, h, seed, 0.9)
-    blot = noise(w, h, 500, seed + 3)
-    base *= (t * (0.96 + 0.07 * blot))[..., None]
-    # vignette to brown
-    yy, xx = np.mgrid[0:h, 0:w]; dx = (xx - w / 2) / (w / 2); dy = (yy - h / 2) / (h / 2)
-    v = np.clip((np.sqrt(dx ** 2 * 1.1 + dy ** 2 * 0.9) - 0.55) / 0.6, 0, 1) ** 1.6
-    base = base * (1 - v[..., None] * 0.35) + np.array(BROWN) * v[..., None] * 0.3
-    im = Image.fromarray(base.clip(0, 255).astype(np.uint8)).convert('RGBA')
-    ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); r = random.Random(seed)
-    for _ in range(900):  # fibres
-        x, y = r.uniform(0, w), r.uniform(0, h); a = r.uniform(0, math.pi); L = r.uniform(6, 30)
-        d.line((x, y, x + L * math.cos(a), y + L * math.sin(a)), fill=(120, 90, 55, r.randint(14, 34)), width=1)
-    for _ in range(4):  # faint stains
-        x, y, rad = r.uniform(0, w), r.uniform(0, h), r.uniform(120, 260)
-        d.ellipse((x - rad, y - rad, x + rad, y + rad), outline=(140, 100, 55, 10), width=5)
-    im.alpha_composite(ov)
+    """white grid paper, same spacing as the user's reference (16 cells across)"""
+    k = 2; w, h = W * k, H * k
+    im = Image.new('RGBA', (w, h), (255, 255, 255, 255)); d = ImageDraw.Draw(im)
+    cell = 1080 / 415 * 25.4 * k          # ~66 px at 1x
+    x0 = 1080 / 415 * 4.0 * k; y0 = 1080 / 415 * 25.4 * k
+    col = (110, 110, 110, 255); lw = 2
+    x = x0
+    while x < w: d.line((x, 0, x, h), fill=col, width=lw); x += cell
+    y = y0
+    while y < h: d.line((0, y, w, y), fill=col, width=lw); y += cell
     return Spr(im)
