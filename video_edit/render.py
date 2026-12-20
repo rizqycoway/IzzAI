@@ -9,7 +9,7 @@ if len(sys.argv) > 3:
     ONLY = (float(sys.argv[2]), float(sys.argv[3]))
 FONT = "fonts/Montserrat.ttf"
 W, H, FPS = 1080, 1920, 30
-SW, SH = 720, 1280
+SW, SH = 1080, 1920   # source is pre-scaled (lanczos) to output size on read
 SRC_N = 1152                     # source frames (38.4 s)
 DUR = 39.3
 NF = int(round(DUR * FPS))
@@ -384,18 +384,18 @@ CAPIMG = [caption_img(c[0].split(), c[3]) for c in CAPS]
 # kind 'cam': z0,z1,fx0,fx1,fy ; kind 'panel': name
 SHOTS = [
     (0.00, 2.56, "hero", None),                                                # product hero + hook
-    (2.56, 4.80, "cam", dict(z0=1.30, z1=1.52, fx0=.5, fx1=.5, fy=.30)),       # slow push-in
-    (4.80, 6.60, "cam", dict(z0=1.66, z1=1.76, fx0=.5, fx1=.5, fy=.36)),       # punch close-up
+    (2.56, 4.80, "cam", dict(z0=1.20, z1=1.34, fx0=.5, fx1=.5, fy=.30)),       # slow push-in
+    (4.80, 6.60, "cam", dict(z0=1.34, z1=1.40, fx0=.5, fx1=.5, fy=.34)),       # punch close-up
     (6.60, 9.85, "panel", "intro"),                                            # product name reveal
     (9.85, 12.95, "cam", dict(z0=1.24, z1=1.30, fx0=.36, fx1=.56, fy=.30)),    # side move medium
     (12.95, 15.10, "pour", None),     # push for 11.4L
     (15.10, 18.50, "cam", dict(z0=1.30, z1=1.15, fx0=.5, fx1=.5, fy=.33)),     # smooth pull-out
-    (18.50, 20.72, "cam", dict(z0=1.50, z1=1.66, fx0=.5, fx1=.5, fy=.31)),     # new angle push-in
+    (18.50, 20.72, "cam", dict(z0=1.24, z1=1.36, fx0=.5, fx1=.5, fy=.31)),     # new angle push-in
     (20.72, 28.50, "panel", "suhu"),
-    (28.50, 29.62, "cam", dict(z0=1.34, z1=1.46, fx0=.5, fx1=.5, fy=.32)),     # wide re-establish
+    (28.50, 29.62, "cam", dict(z0=1.22, z1=1.32, fx0=.5, fx1=.5, fy=.32)),     # wide re-establish
     (29.62, 32.94, "panel", "ciri"),
     (32.94, 35.24, "panel", "design"),                                         # product showcase
-    (35.24, DUR,   "cam", dict(z0=1.22, z1=1.52, fx0=.5, fx1=.5, fy=.29)),     # CTA push-in
+    (35.24, DUR,   "cam", dict(z0=1.18, z1=1.36, fx0=.5, fx1=.5, fy=.29)),     # CTA push-in
 ]
 # transitions at boundaries: 'whip' (motion blur slide), 'zoom' (punch), 'flash'
 TRANS = {2.56: "flash", 4.80: "zoom", 6.60: "whip", 9.85: "whip", 12.95: "flash", 15.10: "zoom", 18.50: "flash",
@@ -576,7 +576,7 @@ def frame(src, si, t):
         return np.clip(acc / n, 0, 255).astype(np.uint8)
     extra = 1.0
     if tb is not None and TRANS[tb] in ("zoom", "flash") and t >= tb:
-        extra = 1 + .10 * (1 - ease_out((t - tb) / .3))
+        extra = 1 + .06 * (1 - ease_out((t - tb) / .3))
     im = render_shot(src, si, t, sh, extra)
     draw_caption(im, t, sh[2] == "panel")
     a = np.asarray(im.convert("RGB")).astype(np.float32)
@@ -594,11 +594,11 @@ def frame(src, si, t):
 
 def main():
     rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-vf",
-                           "eq=contrast=1.07:saturation=1.06:gamma=0.98,colorbalance=rm=0.025:bm=-0.03:rh=0.02:bh=-0.02,unsharp=5:5:0.45",
+                           "eq=contrast=1.07:saturation=1.06:gamma=0.98,colorbalance=rm=0.025:bm=-0.03:rh=0.02:bh=-0.02,hqdn3d=2:1.5:3:3,scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int,cas=0.45",
                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     f0, f1 = (0, NF) if ONLY is None else (int(ONLY[0] * FPS), int(ONLY[1] * FPS))
     wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-tune", "film",
                            "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
     cur = -1; src = None; last = None
     for fi in range(f1):
