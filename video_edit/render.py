@@ -2,7 +2,7 @@ import json, subprocess, sys, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-SRC = "/root/.claude/uploads/969ce395-8462-5303-bcde-32327b3fafa8/ca34710a-4508.mp4"
+SRC = "work/src_smooth.mp4"  # Video 1 de-juddered: repeated frames removed, motion-interpolated to 30 fps
 OUT = sys.argv[1] if len(sys.argv) > 1 else "work/video_noaudio.mp4"
 ONLY = None  # (t0,t1) preview
 if len(sys.argv) > 3:
@@ -47,21 +47,55 @@ def smooth_track(win):
             vals[i] = np.median(face[m, c]) if win < .5 else face[m, c].mean()
         out[c] = vals
     return out
-TR = smooth_track(0.9)     # camera
-TRA = smooth_track(0.3)    # avatar (tighter)
+def interp_track(sigma_s):
+    """per-frame track: linear interpolation of detections, outlier rejection, Gaussian smoothing within each source segment"""
+    from scipy.ndimage import gaussian_filter1d, median_filter
+    tt = np.arange(SRC_N) / FPS
+    out = {}
+    for c in (1, 2, 3):
+        vals = np.zeros(SRC_N)
+        for s0, s1 in zip(SEGS[:-1], SEGS[1:]):
+            m = (face[:, 0] >= s0) & (face[:, 0] < s1); fm = (tt >= s0) & (tt < s1)
+            if not fm.any(): continue
+            ft, fv = face[m, 0], median_filter(face[m, c], size=5, mode="nearest")
+            v = np.interp(tt[fm], ft, fv)
+            vals[fm] = gaussian_filter1d(v, sigma_s * FPS, mode="nearest")
+        out[c] = vals
+    return out
+TRA = interp_track(0.45)   # avatar: smooth follow
+TR = interp_track(0.45)
+
 def ftrack(tr, si): si = min(si, SRC_N - 1); return tr[1][si], tr[2][si], tr[3][si]
 
 # ---------- camera ----------
 def camera(img, si, z, fx=0.5, fy=0.31, dy=0.0):
     """img: PIL source frame. z: zoom vs cover-fit. Face placed at screen (fx,fy)."""
     z = max(z, 1.0 / SUB_LIMIT + 0.01)
-    cx, cy, _ = ftrack(TR, si)
+    cx, cy = anchor(si)
     vw, vh = SW / z, SH / z
     x0 = cx * SW - fx * vw
     y0 = cy * SH - fy * vh + dy * vh
     x0 = clamp(x0, 0, SW - vw); y0 = clamp(y0, 0, SH * SUB_LIMIT - vh)
     s = vw / W
     return img.transform((W, H), Image.AFFINE, (s, 0, x0, 0, s, y0), resample=Image.BICUBIC)
+
+ANCH = {}
+def anchor(si):
+    """face position as a straight line across the current shot: camera moves only as designed"""
+    t = si / FPS
+    sh = shot_at(t); key = (sh[0], sh[1])
+    if key not in ANCH:
+        i0 = int(sh[0] * FPS); i1 = max(i0 + 2, min(SRC_N, int(sh[1] * FPS)))
+        # keep within one source segment
+        idx = np.arange(i0, i1); tt = idx / FPS
+        s0 = max(x for x in SEGS if x <= t); s1 = min(x for x in SEGS if x > t)
+        idx = idx[(tt >= s0) & (tt < s1)]
+        if len(idx) < 2: idx = np.array([min(si, SRC_N - 1)] * 2)
+        px = np.polyfit(idx, TR[1][idx], 1) if len(set(idx)) > 1 else (0, TR[1][idx[0]])
+        py = np.polyfit(idx, TR[2][idx], 1) if len(set(idx)) > 1 else (0, TR[2][idx[0]])
+        ANCH[key] = (px, py)
+    px, py = ANCH[key]; si = min(si, SRC_N - 1)
+    return px[0] * si + px[1], py[0] * si + py[1]
 
 VIGNETTE = None
 def vignette():
@@ -410,7 +444,6 @@ def pop(base, im, cx, cy, t, t0, t1=None, dur=.28, out=.18):
         if t > t1:
             v = (t - t1) / out; s *= 1 + .15 * v; al *= 1 - v
     # gentle breathing so nothing feels static
-    s *= 1 + .012 * math.sin((t - t0) * 2.4)
     paste_center(base, im, cx, cy, s, al)
 
 def render_panel(src, si, t, sh):
