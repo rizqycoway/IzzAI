@@ -196,7 +196,7 @@ def make_bg():
     dots = ((xx % 36 < 3) & (yy % 36 < 3))[..., None]
     img = np.where(dots, img + 14, img)
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA")
-BG = make_bg()
+BG = Image.open("work/panel_bg.png").convert("RGBA").resize((W, H), Image.LANCZOS)  # blue bg rebuilt from the reference panel
 
 def circle_mask(d):
     m = Image.new("L", (d * 4, d * 4), 0)
