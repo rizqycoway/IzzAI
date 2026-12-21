@@ -351,6 +351,39 @@ def build_assets():
     st.putalpha(Image.fromarray(am.astype(np.uint8)))
     A["streak"] = st
 
+# ======================= LIVE FACE CIRCLE =======================
+TRACK = None
+def build_track():
+    import json
+    d = json.load(open(f"{S}/faces.json"))
+    n = len(d); xs = np.full(n, np.nan); ys = np.full(n, np.nan); ws = np.full(n, np.nan)
+    for i, x, y, w in d:
+        if x is not None and 140 <= w <= 260 and 330 <= y <= 560:
+            xs[i], ys[i], ws[i] = x, y, w
+    idx = np.arange(n); ok = ~np.isnan(xs)
+    out = []
+    for a in (xs, ys, ws):
+        a = np.interp(idx, idx[ok], a[ok])
+        k = np.ones(13) / 13; a = np.convolve(np.pad(a, 6, mode="edge"), k, mode="valid")
+        out.append(a)
+    return np.stack(out, 1), ok
+
+def face_src_time(t):
+    # stretches where the face is visible at the same moment are used lip-synced;
+    # where he turns away to the machine, use another talking stretch instead
+    if 9.35 <= t < 11.2: return 16.35 + (t - 9.35)
+    if 25.15 <= t < 26.6: return 16.9 + (t - 25.15)
+    return t
+
+def head_live(t, d, ring):
+    ts = face_src_time(t)
+    i = max(0, min(len(FOOT) - 1, int(round(ts * FPS))))
+    x, y, w = TRACK[0][min(i, len(TRACK[0]) - 1)]
+    side = w * 2.0; cx, cy = x, y + w * 0.12
+    x0 = min(max(cx - side / 2, 0), 720 - side); y0 = min(max(cy - side / 2, 0), 1280 - side)
+    im = Image.fromarray(FOOT[i]).resize((d, d), Image.BICUBIC, box=(x0, y0, x0 + side, y0 + side))
+    return circle_photo(im, d, ring=ring)
+
 # ======================= TIMELINE =======================
 # scene list: (start, end, kind)
 SCENES = [
@@ -427,7 +460,7 @@ def frame(t):
         sc, a = pop(t, s + 0.35, dur=0.4)
         place(c, A["prod_cards"][0], W / 2, 1060 + math.sin(t * 2) * 6, sc * 1.45, a)
         sc, a = pop(t, s + 0.2, dur=0.4)
-        place(c, A["head_sm"], 880, 1560 + math.sin(t * 2.3) * 8, sc, a)
+        place(c, head_live(t, 260, 10), 840, 1540 + math.sin(t * 2.3) * 8, sc, a)
     elif k == "demo":
         c = foot_bg(t, s, e, base=1.04, push=0.10, fx=0.62, fy=0.45)
         cap(c, "suhu", t, 11.40, 12.06)
@@ -458,7 +491,7 @@ def frame(t):
         sc, a = pop(t, 25.60, dur=0.45)
         place(c, A["shield"], W / 2, 1120 + math.sin(t * 2.4) * 8, sc, a)
         sc, a = pop(t, s + 0.25, dur=0.4)
-        place(c, A["head_sm"], W / 2, 1560, sc, a)
+        place(c, head_live(t, 260, 10), W / 2, 1560, sc, a)
     elif k == "lock_foot":
         c = foot_bg(t, s, e, base=1.02, push=0.08, fx=0.6, fy=0.4)
         sc, a = pop(t, s + 0.1); place(c, A["p_hotlock"], W / 2, 1230, sc, a)
@@ -491,6 +524,7 @@ def render_one(i):
 
 if __name__ == "__main__":
     FOOT = load_footage()
+    TRACK = build_track()
     build_assets()
     mode = sys.argv[1]
     if mode == "test":
