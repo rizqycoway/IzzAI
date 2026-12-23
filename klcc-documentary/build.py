@@ -127,7 +127,7 @@ def simple(name,c,r=.6,m=0.,e=None,s=0.): return T(name).bsdf(c,r,m,e,s)
 def far(t,D=2600.):
     d=E_(t.t,t.n('ShaderNodeCameraData').outputs['View Distance']);return (d/D).clamp()   # window contrast fades far away -> no shimmer
 def mat_city(night):
-    t=T('city');u,v=t.uv();r,g,b,a=t.col();f=far(t,5200. if night else 2600.)
+    t=T('city');u,v=t.uv();r,g,b,a=t.col();f=far(t,5200. if night else 7000.)
     cu=(u/(2.3 if night else 3.0)+r*17.);cv=v/3.7;fu=cu.fract();fv=cv.fract()
     win=fu.gt(.16)*fu.lt(.84)*fv.gt(.30)*fv.lt(.86)
     ribbon=fv.gt(.36);glassy=b.gt(.55);w=(win*(1.-glassy)+ribbon*glassy)
@@ -136,7 +136,9 @@ def mat_city(night):
     wall=t.ramp(g,[(0,(.46,.42,.37)),(.25,(.33,.31,.29)),(.45,(.52,.50,.47)),(.6,(.24,.26,.29)),(.8,(.42,.33,.26)),(1,(.55,.54,.52))])
     glass=t.ramp(r,[(0,(.03,.07,.11)),(.4,(.05,.11,.13)),(.7,(.04,.06,.08)),(1,(.09,.13,.17))])
     base=t.mix(w,wall,glass);rough=.62-w*.5
-    if not night: return t.bsdf(base,rough,w*.35,spec=.7)
+    if not night:
+        dirt=t.noise(.045,detail=5.);wall2=t.mix((dirt*1.3-.25).clamp(),wall,(.20,.18,.16));pane=t.mix((wn*.75).clamp(),glass,(.16,.21,.25));m=t.mix(w,wall2,pane)
+        return t.bsdf(m,.75-w*(.66-wn*.12),w*.55,spec=.8)
     lit=wn.gt(.84-a*.22)*(.25+t.white(cv.floor(),cu.floor(),r*37.)*1.1)
     lit=lit*(1.-f)+f*.11
     warm=t.ramp(t.white(cu.floor(),r*13.,cv.floor()),[(0,(1,.55,.2)),(.55,(1,.72,.38)),(.8,(1,.9,.72)),(1,(.55,.8,1))])
@@ -163,18 +165,18 @@ def mat_water(night):
     t=T('water');n=t.noise(.35,detail=4.)
     return t.bsdf((.012,.03,.035) if night else (.03,.075,.07),.04,0.,normal=t.bump(n,.12,1.),spec=1.)
 def mat_ground(site=False,night=False):
-    t=T('ground');n=t.noise(.004,detail=6.);n2=t.noise(.09,detail=5.)
-    if site: return t.bsdf(t.mix(((n2-.35)*2.2).clamp(),(.13,.060,.030),(.36,.185,.10)),.95,normal=t.bump(n2,.6,2.))
-    return t.bsdf(t.ramp(n,[(.38,(.035,.075,.02)),(.5,(.09,.115,.05)),(.6,(.2,.19,.17))]),.95,0.,(1,.5,.2),.012 if night else 0.)
+    t=T('ground');n=t.noise(.011,detail=8.);n2=t.noise(.028,detail=12.)
+    if site: return t.bsdf(t.mix(((n2-.33)*2.6).clamp(),(.085,.040,.022),(.27,.135,.072)),.95,normal=t.bump(t.noise(.5,detail=8.),.7,.8))
+    return t.bsdf(t.ramp(n,[(.36,(.020,.045,.012)),(.5,(.045,.065,.026)),(.62,(.12,.115,.10))]),.95,0.,(1,.5,.2),.012 if night else 0.)
 def mat_road(night):
-    t=T('road');u,v=t.uv();dash=(u-.5).abs().lt(.012)*(v/9.).fract().lt(.5);edge=(u-.5).abs().gt(.40)
-    base=t.mix(dash,t.mix(edge,(.05,.05,.055),(.3,.29,.27)),(.7,.7,.7))
+    t=T('road');u,v=t.uv();dash=(u-.5).abs().lt(.012)*(v/9.).fract().lt(.5);edge=(u-.5).abs().gt(.44)
+    pt=t.noise(.11,detail=5.);base=t.mix(dash,t.mix(edge,t.mix(pt,(.028,.028,.03),(.075,.073,.07)),(.17,.165,.15)),(.5,.5,.48))
     pool=((v/32.).fract()-.5).abs()
     return t.bsdf(base,.7,0.,(1,.52,.18),(1.-pool*1.6)*.17 if night else 0.)
 def mat_leaf(night):
     t=T('leaf');oi=t.n('ShaderNodeObjectInfo');r=E_(t.t,oi.outputs['Random']);n=t.noise(.6)
     x,y,z=t.pos()
-    return t.bsdf(t.mix((r*.6+n*.5).clamp(),(.018,.06,.012),(.085,.17,.03)),.7,0.,(.55,.60,.16),((z*-.16).exp()*.045 if night else 0.),spec=.25)
+    return t.bsdf(t.mix((r*.6+n*.5).clamp(),(.010,.030,.008),(.052,.092,.020)),.7,0.,(.55,.60,.16),((z*-.16).exp()*.045 if night else 0.),spec=.25)
 # ---------------------------------------------------------------- towers
 def plan(n=160,R=1.):
     th=np.arange(n)*2*np.pi/n+np.pi/n*0
@@ -265,6 +267,10 @@ def city(kind,night,mats,rmat):
     g=np.random.default_rng(21);c=M();trees=[]
     def tower(p,w,d,h,a):
         col=(g.random(),g.random(),g.random(),g.random());ty=g.integers(0,7);x,y=p;k=dict(c=col,mcap=1)
+        if p[0]**2+(p[1]+400)**2<1900**2 and ty not in(2,3):
+            hh_=h if ty not in(1,5) else 0
+            for _ in range(6 if hh_ else 0):
+                u_,v_=g.uniform(-.40,.40)*w,g.uniform(-.40,.40)*d*(.5 if ty==4 else 1);c.box(x+math.cos(a)*u_-math.sin(a)*v_,y+math.sin(a)*u_+math.cos(a)*v_,h,g.uniform(1.8,5),g.uniform(1.5,4),g.uniform(1,3.2),a,m=1,c=(0,g.random(),0,0))
         if h<28: c.box(x,y,0,w,d,h,a,**k);return
         if ty==0: c.box(x,y,0,w,d,h,a,**k);c.box(x,y,h,w*.6,d*.6,6,a,**k)
         elif ty==1: c.box(x,y,0,w*1.25,d*1.25,16,a,**k);c.box(x,y,16,w*.85,d*.85,h*.8,a,**k);c.box(x,y,16+h*.8,w*.6,d*.6,h*.2,a,**k)
@@ -280,13 +286,13 @@ def city(kind,night,mats,rmat):
         for iy in range(len(GY)-1):
             cx,cy=(GX[ix]+GX[ix+1])/2,(GY[iy]+GY[iy+1])/2;p=warp((cx,cy));r=np.hypot(p[0],p[1]);u=g.random(8)
             if in_park(p,55): continue
-            if -420<p[0]<470 and -640<p[1]<-440: trees+=[(*(warp((cx+g.uniform(-45,45),cy+g.uniform(-38,38)))),g.uniform(.6,1.1)) for _ in range(22)];continue
+            if -420<p[0]<470 and -640<p[1]<-440: trees+=[(*(warp((cx+g.uniform(-45,45),cy+g.uniform(-38,38)))),g.uniform(.6,1.1)) for _ in range(4 if night else 60)];continue
             if r>8200 or (3000<r<5200 and u[0]<.25): 
                 continue
             q=warp((cx+1,cy))-p;a=math.atan2(q[1],q[0])
             corridor=abs(p[0]-(p[1]+440)*-.12)<520 and p[1]<-440
             core=math.exp(-(r/1300)**2)
-            if u[1]<.07: trees+=[(*(warp((cx+g.uniform(-42,42),cy+g.uniform(-35,35)))),g.uniform(.7,1.3)) for _ in range(14)];continue
+            if u[1]<.07: trees+=[(*(warp((cx+g.uniform(-42,42),cy+g.uniform(-35,35)))),g.uniform(.7,1.3)) for _ in range(46)];continue
             hmax=(40+230*core*u[2]**1.4+70*u[3]**4)
             if u[4]<.28+.4*core:
                 hh=min(hmax+20,300)
@@ -301,7 +307,7 @@ def city(kind,night,mats,rmat):
                         w,d=g.uniform(20,31),g.uniform(24,38);hh=8+22*g.random()**2+(25*g.random() if g.random()<.2 else 0)
                         tower(warp((cx+sx,cy+sy)),w,d,hh,a)
             if r<2200:
-                for _ in range(5): 
+                for _ in range(16): 
                     s=g.choice([-1,1]);trees.append((*warp((cx+s*50,cy+g.uniform(-45,45))),g.uniform(.5,.9)))
     if kind!='s2':                                      # neighbours seen in the reference photo
         k=lambda b,l=.7:dict(c=(g.random(),.6,b,l),mcap=1)
@@ -327,6 +333,17 @@ def strips(night,s2):
         uv=np.stack([np.c_[np.zeros(k-1),ln[:-1]],np.c_[np.ones(k-1),ln[:-1]],np.c_[np.ones(k-1),ln[1:]],np.c_[np.zeros(k-1),ln[1:]]],1)[keep]
         s.add(v,np.c_[i,i+k,i+k+1,i+1],uv,0)
     obj('roads',mesh_from('roads',s.arrays(),[mat_road(night)]))
+    if not night:                                       # daytime traffic
+        g=np.random.default_rng(31);v=M()
+        for P,w in lines:
+            l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]
+            for q in g.uniform(0,l[-1]-5,int(l[-1]/(16 if w>20 else 30))):
+                a=np.array([np.interp(q,l,P[:,i]) for i in(0,1)]);b=np.array([np.interp(q+4,l,P[:,i]) for i in(0,1)])
+                if np.hypot(a[0],a[1]+300)>1900 or in_park(a): continue
+                e=(b-a)/4;sd=g.choice([-1,1])*g.choice([2.6,6.] if w>20 else [2.8]);x=a+np.array((e[1],-e[0]))*sd;an=math.atan2(e[1],e[0]);m=int(g.choice(5,p=[.34,.26,.2,.12,.08]));bus=g.random()<.06
+                v.box(*x,.45,10 if bus else 4.4,2.4 if bus else 1.8,2.7 if bus else .75,an,m=m)
+                if not bus: v.box(*(x-e*.2),1.2,2.4,1.6,.6,an,m=5)
+        obj('cars',mesh_from('cars',v.arrays(),[simple('c%d'%i,c,.25,.3) for i,c in enumerate(((.75,.75,.74),(.03,.03,.035),(.35,.36,.38),(.45,.03,.02),(.03,.09,.3),(.02,.025,.03)))]))
 def lake_poly(n=96,s=1.):
     a=np.arange(n)*2*np.pi/n;r=1+.10*np.sin(2*a+.5)+.07*np.sin(3*a+1.2)
     return np.c_[125*s*r*np.cos(a),62*s*r*np.sin(a)-265]
@@ -342,7 +359,7 @@ def tree_meshes(mat,bark):
     return out
 def park(night,st,gl):
     g=np.random.default_rng(3);m=M()
-    lawn=simple('lawn',(.05,.12,.025),.95);path=simple('path',(.45,.38,.30),.8,0,(1,.55,.2),.10 if night else 0);wt=T('warm');wu,wv=wt.uv();wm=(wu/2.4).fract().gt(.10)*(wv/4.2).fract().gt(.22);warm=wt.bsdf(wt.mix(wm,(.60,.56,.49),(.08,.11,.13)),.25,.1,(1,.62,.26),(wm*(.20+.5*wt.white((wu/2.4).floor(),(wv/4.2).floor(),4.))+.05) if night else 0.)
+    lt=T('lawn');ln=lt.noise(.035,detail=8.);lawn=lt.bsdf(lt.mix(((ln-.3)*2.2).clamp(),(.022,.050,.012),(.075,.115,.032)),.95);path=simple('path',(.45,.38,.30),.8,0,(1,.55,.2),.10 if night else 0);wt=T('warm');wu,wv=wt.uv();wm=(wu/2.4).fract().gt(.10)*(wv/4.2).fract().gt(.22);warm=wt.bsdf(wt.mix(wm,(.60,.56,.49),(.08,.11,.13)),.25,.1,(1,.62,.26),(wm*(.20+.5*wt.white((wu/2.4).floor(),(wv/4.2).floor(),4.))+.05) if night else 0.)
     m.box(20,-170,0,640,540,.2,m=0)
     for s,z,mi in((1.09,.32,1),(1.0,.40,2)): m.prism(lake_poly(s=s)-(0,(1-s)*-265),.2,z,mi)
     for r in(1.35,1.75): # curved walks
@@ -367,10 +384,12 @@ def park(night,st,gl):
         x0,x1=-128+k*2.2,-128+(k+1)*2.2;y=lambda x:-318-18*math.sin((x+128)/132*np.pi);m.beam((x0,y(x0),3),(x1,y(x1),3),3.2 if k%1==0 else 3,1);m.beam((x0,y(x0)-2,4.6),(x1,y(x1)-2,4.6),.18,6);m.beam((x0,y(x0)+2,4.6),(x1,y(x1)+2,4.6),.18,6);m.beam((x0,y(x0)-2,3),(x0,y(x0)-2,4.6),.12,4)
     obj('park',mesh_from('park',m.arrays(),[lawn,path,mat_water(night),warm,simple('clad',(.62,.60,.56),.45,.25,(.9,.8,.65),.10 if night else 0),simple('purple',(.4,.35,.5),.3,.2,(.55,.18,1),1.2 if night else 0),simple('blue',(.6,.6,.65),.3,.7,(.3,.6,1),1.3 if night else 0),simple('sky',(.10,.16,.2),.1,.5,(1,.75,.45),.35 if night else 0)]))
     tr=[]
-    while len(tr)<620:
+    while len(tr)<2700:
         p=np.array((g.uniform(-290,330),g.uniform(-435,-118)));e=(p-(0,-265))/(125,62);r=np.hypot(*e)
         if r<1.22 or 1.3<r<1.46 or 1.70<r<1.86 or g.random()<.25*(r<2.0): continue
-        tr.append((*p,g.uniform(.75,1.35)))
+        if night and p[1]<-318 and p[0]<240 and g.random()<.93: 
+            tr.append((330,-430,.01)) if g.random()<.75 else None;continue
+        tr.append((*p,g.uniform(.55,1.45)))
     return tr
 def crane(mast=70):
     y=simple('crane',(.85,.42,.03),.5);w=simple('cw',(.45,.45,.44),.9);a=M();b=M();s=1.3
@@ -387,8 +406,8 @@ def crane(mast=70):
 ST={}
 def build(shot):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;night=shot=='s4';s2=shot=='s2'
-    st,gl=mat_steel(night),mat_glass(night);roof=simple('roof',(.22,.21,.2),.9);conc=simple('conc',(.42,.40,.37),.9)
-    gt=T('gold');gx,gy,gz=gt.pos();gu=((gz/4.6).fract().gt(.42))*(((gx+gy)/3.).fract().gt(.2));gold=gt.bsdf(gt.mix(gu,(.42,.27,.12),(.10,.07,.04)),.35,.3,(1,.40,.07),(gu*.55+.16)*(gz/75.+.35) if night else 0.);green=simple('hill',(.035,.09,.02),1.);white=simple('kl',(.62,.62,.6),.5,0,(.75,.5,1),.7 if night else 0)
+    st,gl=mat_steel(night),mat_glass(night);rt=T('roof');rr,rg_,rb,ra=rt.col();rn=rt.noise(.12,detail=6.);roof=rt.bsdf(rt.mix((rn*1.4-.2).clamp(),rt.ramp(rg_,[(0,(.20,.19,.18)),(.4,(.30,.28,.26)),(.7,(.13,.13,.14)),(.85,(.26,.12,.08)),(1,(.34,.33,.31))]),(.09,.085,.08)),.9);ct=T('conc');cn=ct.noise(.25,detail=7.);conc=ct.bsdf(ct.mix(cn,(.17,.16,.145),(.40,.385,.36)),.92)
+    gt=T('gold');gx,gy,gz=gt.pos();gu=((gz/4.6).fract().gt(.42))*(((gx+gy)/3.).fract().gt(.2));gold=gt.bsdf(gt.mix(gu,(.42,.27,.12),(.10,.07,.04)),.35,.3,(1,.40,.07),(gu*.55+.16)*(gz/75.+.35) if night else 0.);ht=T('hill');hn=ht.noise(.0045,detail=10.);green=ht.bsdf(ht.mix(((hn-.32)*2.6).clamp(),(.010,.026,.010),(.045,.075,.026)),1.,normal=ht.bump(hn,1.,90.));white=simple('kl',(.62,.62,.6),.5,0,(.75,.5,1),.7 if night else 0)
     leaf=mat_leaf(night);trees=city(shot,night,[mat_city(night),roof,gold,green,white],roof);strips(night,s2)
     m=M();m.box(0,2000,-1,40000,40000,1,m=0);obj('ground',mesh_from('gr',m.arrays(),[mat_ground(night=night)]))
     # Titiwangsa hills on the horizon
@@ -405,7 +424,7 @@ def build(shot):
     light(shot);cd=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);sc.camera=co;cd.sensor_fit='VERTICAL';cd.clip_start=1;cd.clip_end=60000
     sc.render.engine='CYCLES';c=sc.cycles;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL'
     c.max_bounces=4;c.diffuse_bounces=1 if night else 2;c.glossy_bounces=3;c.transmission_bounces=0;c.caustics_reflective=c.caustics_refractive=False;c.sample_clamp_indirect=3;c.use_adaptive_sampling=True;c.adaptive_threshold=.05
-    sc.render.use_persistent_data=not s2;sc.view_layers[0].use_pass_z=True;sc.render.image_settings.media_type='MULTI_LAYER_IMAGE';sc.render.image_settings.file_format='OPEN_EXR_MULTILAYER';sc.render.image_settings.color_depth='16';sc.render.image_settings.exr_codec='DWAB'
+    sc.render.use_persistent_data=not s2;sc.render.film_transparent=True;sc.view_layers[0].use_pass_z=True;sc.render.image_settings.media_type='MULTI_LAYER_IMAGE';sc.render.image_settings.file_format='OPEN_EXR_MULTILAYER';sc.render.image_settings.color_depth='16';sc.render.image_settings.exr_codec='DWAB'
     sc.view_settings.view_transform='Raw';return sc
 SUN={'s1':(62,11.5),'s2':(40,38),'s3':(28,30)}   # azimuth deg clockwise from -Y toward +X, elevation
 def sundir(shot,t=0):
@@ -426,36 +445,46 @@ def light(shot):
         for x,y,z,e,c in((-TX,-60,30,2.2e4,(.8,.93,1)),(TX,-60,30,2.2e4,(.8,.93,1)),(0,0,120,2e4,(.8,.93,1)),(-90,-200,22,2.6e4,(1,.65,.3)),(90,-200,22,2.6e4,(1,.65,.3)),(-190,-300,22,2.6e4,(1,.65,.3)),(190,-300,22,2.6e4,(1,.65,.3)),(0,-365,22,2e4,(1,.65,.3)),(0,-268,9,1.5e4,(.5,.45,1))):
             l=bpy.data.lights.new('l','POINT');l.energy=e;l.color=c;l.shadow_soft_size=5;o=bpy.data.objects.new('l',l);o.location=(x,y,z);o.visible_camera=False;o.visible_glossy=False;bpy.context.scene.collection.objects.link(o)
         return
-    l=bpy.data.lights.new('sun','SUN');l.angle=.02;l.energy={'s1':8.0,'s2':4.4,'s3':4.2}[shot];l.color={'s1':(1,.58,.27),'s2':(1,.86,.66),'s3':(1,.84,.62)}[shot]
+    l=bpy.data.lights.new('sun','SUN');l.angle=.02;l.energy={'s1':9.5,'s2':5.0,'s3':4.2}[shot];l.color={'s1':(1,.60,.29),'s2':(1,.86,.66),'s3':(1,.84,.62)}[shot]
     o=bpy.data.objects.new('sun',l);bpy.context.scene.collection.objects.link(o);ST['sun']=o
 def site(st,gl,conc):
-    m=M();g=np.random.default_rng(9);dirt=mat_ground(True);y=simple('mach',(.55,.32,.06),.5);bl=simple('cabin',(.12,.20,.30),.6);wh=simple('wh',(.48,.46,.42),.7)
-    m.box(20,-170,0,680,560,.35,m=0)
+    m=M();g=np.random.default_rng(9);dirt=mat_ground(True);y=simple('mach',(.30,.15,.03),.6);bl=simple('cabin',(.07,.12,.18),.6);wh=simple('wh',(.33,.32,.29),.7)
+    nx,ny=380,310;X,Y=np.meshgrid(np.linspace(-320,360,nx),np.linspace(-450,110,ny));Z=np.zeros_like(X)
+    for o in range(7):
+        f_=.012*2**o;p=g.uniform(0,6.3,6);Z+=(np.sin(X*f_*1.1+p[0]+1.7*np.sin(Y*f_*.8+p[1]))*np.cos(Y*f_+p[2]+1.4*np.sin(X*f_*.7+p[3])))*1.5/1.72**o
+    for k in range(34):
+        x,y0,R=g.uniform(-270,290),g.uniform(-420,-50),g.uniform(7,20);q=np.exp(-(((X-x)/R)**2+((Y-y0)/(R*g.uniform(.6,1.2)))**2)**1.4);Z+=q*R*g.uniform(.22,.38)*(1+.12*np.sin(X*1.3+Y))
+    road=np.clip((np.abs(X+20)-9)/6,0,1);road2=np.clip((np.abs(Y+205+.12*X)-7)/6,0,1);pad=np.clip((np.minimum(np.hypot(X-TX,Y),np.hypot(X+TX,Y))-44)/10,0,1);Z=1.35+Z*road*road2*pad;Z+=-.35*(1-road)*(np.abs(np.abs(X+20)-3.2)<.9)-.35*(1-road2)*(np.abs(np.abs(Y+205+.12*X)-2.6)<.9)
+    i=np.arange((ny-1)*nx).reshape(ny-1,nx)[:,:-1].ravel();tm_=M();tm_.add(np.c_[X.ravel(),Y.ravel(),Z.ravel()],np.c_[i,i+1,i+nx+1,i+nx]);tme=mesh_from('terrain',tm_.arrays(),[dirt]);tme.polygons.foreach_set('use_smooth',np.ones(len(tme.polygons),bool));obj('terrain',tme)
+    from scipy.interpolate import RegularGridInterpolator as RG
+    hz=RG((np.linspace(-450,110,ny),np.linspace(-320,360,nx)),Z,bounds_error=False,fill_value=.9);H_=lambda x,y:float(hz((y,x)))
+    m.box(20,-170,0,700,570,.05,m=0);pud=simple('mud',(.13,.075,.045),.07);m.box(20,-170,.05,660,540,-0.0+.02,m=7)      # standing water shows in the low spots
     for sx in(-1,1):
-        a=np.arange(48)*2*np.pi/48;P=np.c_[np.cos(a),np.sin(a)];m.prism(P*42+(sx*TX,0),.3,1.6,1);m.prism(P*36+(sx*TX,0),1.6,3,1)
-        for k in range(120): t,r=g.uniform(0,6.28),g.uniform(29,35);m.beam((sx*TX+r*math.cos(t),r*math.sin(t),3),(sx*TX+r*math.cos(t),r*math.sin(t),5.5),.16,5)
-    for k in range(46):
-        x,y0=g.uniform(-240,240),g.uniform(-400,-60)
-        if abs(x+20)<18: continue
-        q=np.arange(14)*2*np.pi/14;R=g.uniform(6,17);P=np.c_[np.cos(q),np.sin(q)]*(R*g.uniform(.8,1.15,(14,1)));m.prism(P+(x,y0),.3,R*.32,0,top=P*.18+(x,y0))
-    for k in range(70):
-        x,y0,a=g.uniform(-230,230),g.uniform(-400,-60),g.uniform(0,3)
-        for j in range(8): d=np.array((math.cos(a),math.sin(a)));e=np.array((-d[1],d[0]))*j*.7;m.beam((*(np.array((x,y0))+e),.6+.5*(j%2)),(*(np.array((x,y0))+e+d*12),.6+.5*(j%2)),.45,5)
+        a=np.arange(48)*2*np.pi/48;P=np.c_[np.cos(a),np.sin(a)];m.prism(P*39+(sx*TX,0),.3,1.7,1)
+        for k in range(150): t,r=g.uniform(0,6.28),g.uniform(31,37);m.beam((sx*TX+r*math.cos(t),r*math.sin(t),1.7),(sx*TX+r*math.cos(t),r*math.sin(t),g.uniform(2.6,4.6)),.13,5)
+    for k in range(60):
+        x,y0,a=g.uniform(-250,270),g.uniform(-400,-55),g.uniform(-.25,.25)+(np.pi/2 if k%2 else 0);z=H_(x,y0)
+        for j in range(12): d=np.array((math.cos(a),math.sin(a)));e=np.array((-d[1],d[0]))*(j%6)*.42;m.beam((*(np.array((x,y0))+e),z+.3+.4*(j//6)),(*(np.array((x,y0))+e+d*11),z+.3+.4*(j//6)),.28,5)
     for k in range(3):
-        x,y0=(-120,-60,115)[k],(-150,-95,-85)[k];m.box(x,y0,.3,34,22,.5,m=1)
-        for j in range(30): p=(x-15+(j%6)*6,y0-9+(j//6)*4.5);m.beam((*p,.8),(*p,7),.6,1)
-        m.box(x,y0,7,33,21,.5,m=1)
-    for k in range(230): m.box(g.uniform(-230,230),g.uniform(-400,-70),.3,g.uniform(1.5,7),g.uniform(1.2,2.8),g.uniform(.6,2.8),g.uniform(-.2,.2),m=int(g.choice([1,2,3,4,5])))
-    for k in range(16): m.box(-250+k*13,-398,.3,12,4.5,3 if k%3 else 6,m=3 if k%2 else 4)
+        x,y0=(-130,-75,125)[k],(-150,-92,-100)[k];z=H_(x,y0);m.box(x,y0,z-.6,34,22,1.,m=1)
+        for f_ in range(2):
+            for j in range(30): p=(x-15+(j%6)*6,y0-9+(j//6)*4.5);m.beam((*p,z+f_*4.4),(*p,z+4.2+f_*4.4+(2 if f_ else 0)),.5,1)
+            if f_==0: m.box(x,y0,z+4.2,33,21,.4,m=1)
+    for k in range(9):                                   # container rows and site cabins
+        x,y0,a=g.uniform(-240,260),g.uniform(-400,-90),g.choice([0,np.pi/2])+g.uniform(-.05,.05)
+        if abs(x+20)<40: x+=80
+        for j in range(int(g.integers(3,8))):
+            z=H_(x,y0);dx=np.array((-math.sin(a),math.cos(a)))*j*2.7
+            for l in range(1+(g.random()<.35)): m.box(x+dx[0],y0+dx[1],z-.2+l*2.6,12 if k%3 else 6,2.45,2.6,a,m=int(g.choice([2,3,4,5])))
+    for k in range(16): m.box(-250+k*13,-405,.8,12,4.5,3 if k%3 else 6,m=3 if k%2 else 4)
     for k in range(-8,9): m.box(k*38,-425,.3,37.5,.4,2.4,m=4)
-    for k in range(9): m.box(-20,-420+k*36,.38,16,36,.1,m=6)
-    obj('site',mesh_from('site',m.arrays(),[dirt,conc,y,bl,wh,simple('rust',(.28,.12,.06),.8),simple('track',(.27,.17,.11),.95)]))
+    obj('site',mesh_from('site',m.arrays(),[dirt,conc,y,bl,wh,simple('rust',(.15,.085,.055),.8),simple('track',(.27,.17,.11),.95),pud]))
     ST['smat']=[st,gl];ST['kmat']=[simple('girder',(.42,.14,.06),.55,.3),conc,simple('slab',(.36,.35,.33),.9)]
     ST['fo']=[obj('f%d'%i,bpy.data.meshes.new('e'),(s*TX,0,0),sc=(-1 if s<0 else 1,1,1)) for i,s in enumerate((-1,1))];ST['ko']=[obj('k%d'%i,bpy.data.meshes.new('e'),(s*TX,0,0)) for i,s in enumerate((-1,1))]
     co=M();co.box(0,0,0,17,17,1,m=0);ST['core']=[obj('core%d'%i,mesh_from('c',co.arrays(),[conc]),(s*TX,0,0)) for i,s in enumerate((-1,1))]
     a,b=crane();ST['cr']=[(obj('m',a),obj('j',b),i,s) for i,s in((0,-1),(0,1),(1,-1),(1,1))];ST['gc']=[(obj('m',a,p,sc=(1,1,s)),obj('j',b,(p[0],p[1],70*s))) for p,s in(((-190,-140,0),1.),((180,-190,0),.8),((10,-120,0),.95))]
     ST['br']=obj('bridge',bridge_mesh([st,gl]));ST['zf']=None
-    m=M();m.box(0,0,.9,7,2.6,2.2,m=0);m.box(-3.2,0,.9,2,2.5,2.8,m=1);me=mesh_from('truck',m.arrays(),[y,wh]);ST['tr']=[obj('truck',me,(0,0,0)) for _ in range(9)]
+    m=M();m.box(.6,0,1.1,5.4,2.5,1.7,m=0);m.box(-3.1,0,.8,1.9,2.4,2.4,m=1);[m.box(x_,y_,0,1.1,.4,1.1,m=2) for x_ in(-3,1,2.4) for y_ in(-1.05,1.05)];me=mesh_from('truck',m.arrays(),[y,wh,simple('tyre',(.02,.02,.02),.9)]);ST['tr']=[obj('truck',me,(0,0,0)) for _ in range(9)]
 def ease(x): x=min(max(x,0),1);return x*x*(3-2*x)
 def set_time(shot,t):
     sc=bpy.context.scene;p,tg,fov=cam(shot,t);r,u,f=basis(p,tg);sc.camera.matrix_world=Matrix(((r[0],u[0],-f[0],p[0]),(r[1],u[1],-f[1],p[1]),(r[2],u[2],-f[2],p[2]),(0,0,0,1)));sc.camera.data.angle=math.radians(fov)
@@ -479,4 +508,4 @@ def set_time(shot,t):
             mo.location=(X,Y,zb-0);mo.scale=(1,1,1);jo.location=(X,Y,zb+70);jo.rotation_euler=(0,0,s*(.9+t*1.05)+i*1.7+s)
     for k,(mo,jo) in enumerate(ST['gc']): jo.rotation_euler=(0,0,k*2.1+(1 if k%2 else -1)*t*.75);z=-150*ease((x-.9)/.1);mo.location.z=z;jo.location.z=70*mo.scale[2]+z
     ST['br'].location=(0,0,-168+168*ease((x-.5)/.2)) if x>.5 else (0,0,-400)
-    for k,o in enumerate(ST['tr']): s=((t*.16+k/9)%1);o.location=(-22+(k%2)*6,-425+s*360,.4);o.rotation_euler=(0,0,math.pi/2*(1 if k%2 else -1))
+    for k,o in enumerate(ST['tr']): s=((t*.16+k/9)%1);o.location=(-23+(k%2)*6,-425+(s if k%2 else 1-s)*360,.9);o.rotation_euler=(0,0,math.pi/2*(1 if k%2 else -1))

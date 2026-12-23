@@ -21,7 +21,7 @@ def dens(T,x,y,z,z0,z1,thr,sc,ox,oy):
     s=min(h*5,1.)*min((1-h)*1.6,1.)
     d=tri(T,(x+ox)*sc,(y+oy)*sc,z*sc*1.7)*.62-thr-(1-s)*1.1
     if d<-.45: return 0.
-    d+=.30*tri(T,(x+ox)*sc*4.3+17,(y+oy)*sc*4.3,z*sc*5.1+oy*sc)
+    d+=.33*tri(T,(x+ox)*sc*4.3+17,(y+oy)*sc*4.3,z*sc*5.1+oy*sc)+.13*tri(T,(x+ox)*sc*13.7+5,(y+oy)*sc*13.7,z*sc*15.+31)
     return max(d,0.)
 @njit(parallel=True,fastmath=True)
 def clouds(T,p,R,U,F,tanv,h,w,depth,z0,z1,thr,sc,ext,ox,oy,sun,sc_c,am_c,far,steps,seed,haze,near):
@@ -73,7 +73,7 @@ class Cam:
 @njit(parallel=True,fastmath=True)
 def reproj(col,dep,ap,ar,au,af,ak,bp,br,bu,bf,bk,W,H,guess,own):
     """Resample key frame A into output view B. fixed-point search for the A pixel that lands on each B pixel."""
-    h,w=dep.shape;s=H/h;out=np.zeros((H,W,5),np.float32)               # rgb, depth in B, confidence
+    h,w=dep.shape;s=H/h;out=np.zeros((H,W,6),np.float32)               # rgb, depth in B, confidence
     for j in prange(H):
         for i in range(W):
             x=i+.5;y=j+.5;qx=x;qy=y;err=1e9;zb=0.;D=0.
@@ -92,19 +92,19 @@ def reproj(col,dep,ap,ar,au,af,ak,bp,br,bu,bf,bk,W,H,guess,own):
             # Catmull-Rom sample
             u=qx/s-.5;v=qy/s-.5;iu=int(np.floor(u));iv=int(np.floor(v));fu=u-iu;fv=v-iv
             wx=(-.5*fu+fu*fu-.5*fu**3,1-2.5*fu*fu+1.5*fu**3,.5*fu+2*fu*fu-1.5*fu**3,-.5*fu*fu+.5*fu**3);wy=(-.5*fv+fv*fv-.5*fv**3,1-2.5*fv*fv+1.5*fv**3,.5*fv+2*fv*fv-1.5*fv**3,-.5*fv*fv+.5*fv**3)
-            for c in range(3):
+            for c in range(4):
                 S=0.;lo=1e9;hi=-1e9
                 for m in range(4):
                     yy=min(max(iv-1+m,0),h-1)
                     for n in range(4):
                         q=col[yy,min(max(iu-1+n,0),w-1),c];S+=q*wx[n]*wy[m]
                         if 0<m<3 and 0<n<3: lo=min(lo,q);hi=max(hi,q)
-                out[j,i,c]=min(max(S,lo),hi)
+                out[j,i,c if c<3 else 5]=min(max(S,lo),hi)
             out[j,i,3]=min(zb,30000.);out[j,i,4]=1/(1+err*3)
     return out
 @njit(parallel=True,fastmath=True)
 def fuse(A,wg):
-    n,H,W,_=A.shape;o=np.zeros((H,W,4),np.float32)
+    n,H,W,_=A.shape;o=np.zeros((H,W,5),np.float32)
     for j in prange(H):
         for i in range(W):
             z=1e9;bw=0.;                                                     # nearest confident surface wins
@@ -113,13 +113,13 @@ def fuse(A,wg):
             if z>1e8:
                 for k in range(n):
                     if A[k,j,i,4]*wg[k]>bw: bw=A[k,j,i,4]*wg[k];z=A[k,j,i,3]
-            s=0.;r=g=b=0.
+            s=0.;r=g=b=al=0.;s2=0.
             for k in range(n):
                 q=wg[k]*A[k,j,i,4]
                 if abs(A[k,j,i,3]-z)>z*.012+.8: q*=.02
-                q=q*q+1e-9
+                q=q*q+1e-9;s2+=q;al+=q*A[k,j,i,5]
                 q/=(.35+max(A[k,j,i,0],A[k,j,i,1],A[k,j,i,2]));s+=q;r+=q*A[k,j,i,0];g+=q*A[k,j,i,1];b+=q*A[k,j,i,2]
-            o[j,i,0]=r/s;o[j,i,1]=g/s;o[j,i,2]=b/s;o[j,i,3]=z
+            o[j,i,0]=r/s;o[j,i,1]=g/s;o[j,i,2]=b/s;o[j,i,3]=z;o[j,i,4]=al/s2
     return o
 _c={}
 def load(d,shot,f):
@@ -127,7 +127,7 @@ def load(d,shot,f):
     if k not in _c:
         fn=f'{d}/{shot}_{f:05d}.exr'
         if not os.path.exists(fn): return None
-        x=OpenEXR.File(fn);c=x.parts[0].channels['ViewLayer.Combined'].pixels[...,:3].astype(F32);z=np.minimum(x.parts[1].channels['ViewLayer.Depth.Z'].pixels.astype(F32),30000)
+        x=OpenEXR.File(fn);c=x.parts[0].channels['ViewLayer.Combined'].pixels[...,:4].astype(F32);z=np.minimum(x.parts[1].channels['ViewLayer.Depth.Z'].pixels.astype(F32),30000)
         if len(_c)>8: _c.pop(next(iter(_c)))
         _c[k]=(np.ascontiguousarray(c),np.ascontiguousarray(z))
     return _c[k]
@@ -146,8 +146,8 @@ def beauty(d,shot,f,step):
     if len(L)>1 and max(wg)<1: wg=[1.]*len(wg)
     return fuse(np.stack(L),np.array(wg,F32)),B
 # ------------------------------------------------------------------ looks
-LK={'s1':dict(fog=(.00021,260),fs=(1.45,.76,.34),fa=(.40,.38,.48),ex=1.22,sat=1.22,cl=[(820,1500,.62,.0062,.0045,(1.45,.80,.42),(.36,.33,.42),13000,56,9),(20,130,.40,.012,.0022,(1.25,.72,.38),(.46,.40,.42),9000,34,6)]),
-    's2':dict(fog=(.00020,330),fs=(.92,.78,.58),fa=(.62,.62,.62),ex=1.12,sat=.88,cl=[(900,1700,.42,.0058,.0042,(1.05,.92,.74),(.42,.46,.52),14000,52,130)]),
+LK={'s1':dict(fog=(.00015,240),fs=(1.55,.80,.34),fa=(.33,.34,.46),ex=1.12,sat=1.30,cl=[(820,1500,.62,.0062,.0045,(2.0,1.02,.46),(.27,.27,.40),13000,64,9),(20,130,.40,.012,.0022,(1.25,.72,.38),(.46,.40,.42),9000,34,6)]),
+    's2':dict(fog=(.00013,300),fs=(.95,.76,.52),fa=(.46,.49,.52),ex=.88,sat=.95,cl=[(900,1700,.42,.0058,.0042,(1.5,1.22,.88),(.30,.35,.43),14000,56,130)]),
     's3':dict(fog=(.00013,300),fs=(.95,.82,.64),fa=(.50,.60,.74),ex=.80,sat=1.08,cl=[(1000,1800,.40,.0056,.0040,(1.25,1.05,.82),(.40,.47,.58),16000,52,22)]),
     's4':dict(fog=(.00015,230),fs=(.13,.085,.085),fa=(.075,.060,.095),ex=1.4,sat=1.15,cl=[(850,1700,.30,.0056,.0034,(.035,.035,.055),(.050,.052,.092),15000,52,14)])}
 TX=tex()
@@ -209,21 +209,36 @@ def night(img,dep,C,t):
     M=P.copy();M[:,2]=.8-P[:,2];M[:,0]+=.25*np.sin(P[:,2]*1.7+t*3);xy,z=C.proj(M)                                # mirror image, only where the water is
     d=M-C.p;s=(.4-C.p[2])/np.minimum(d[:,2],-1e-3);hit=C.p+d*s[:,None];e=np.hypot(hit[:,0]/118,(hit[:,1]+265)/56)<1;zw=(hit-C.p)@C.f
     splat(img,dep,xy[e].astype(F32),zw[e].astype(F32),(r[e]*1.5).astype(F32),(q[e]*.22).astype(F32),np.full(int(e.sum()),4.,F32))
+def rampv(x,st):
+    P=[u for u,_ in st];return np.stack([np.interp(x,P,[c[i] for _,c in st]) for i in range(3)],-1)
+def skyc(shot,dirs,sun):
+    """same gradients as build.light()"""
+    z=np.abs(dirs[...,2])**.6
+    if shot=='s4': return rampv(z,[(0,(.085,.055,.10)),(.18,(.050,.085,.23)),(.5,(.014,.045,.17)),(1,(.005,.017,.075))])
+    if shot=='s1':
+        g=(np.clip((dirs[...,0]*sun[0]+dirs[...,1]*sun[1])*.5+.5,0,1)**2)[...,None]
+        return .9*(rampv(z,[(0,(.62,.42,.40)),(.25,(.40,.40,.52)),(.6,(.16,.25,.46)),(1,(.08,.15,.34))])*(1-g)+rampv(z,[(0,(1.5,.72,.28)),(.25,(1.0,.60,.36)),(.6,(.30,.34,.46)),(1,(.1,.17,.36))])*g)
+    if shot=='s2': return .95*rampv(z,[(0,(.72,.66,.56)),(.4,(.40,.47,.55)),(1,(.17,.26,.42))])
+    return .95*rampv(z,[(0,(.66,.70,.74)),(.35,(.27,.42,.66)),(1,(.07,.17,.42))])
 def shade(d,shot,f,step):
-    X,C=beauty(d,shot,f,step);img=X[...,:3];dep=X[...,3];t=f/30;k=LK[shot];sun=suns(shot,t)
+    X,C=beauty(d,shot,f,step);img=X[...,:3];dep=X[...,3];al=np.clip(X[...,4],0,1)[...,None];t=f/30;k=LK[shot];sun=suns(shot,t)
     a=((np.arange(W)+.5)/W*2-1)*C.tan*W/H;b=(1-(np.arange(H)+.5)/H*2)*C.tan
     dirs=C.f+C.r*a[None,:,None]+C.u*b[:,None,None];ln=np.sqrt((dirs**2).sum(-1));dz=dirs[...,2]
-    sky=dep>29000;D=np.where(sky,26000,dep);bb,hs=k['fog'];q=dz*D/hs;q=np.where(np.abs(q)<1e-3,1e-3,q)
-    od=bb*np.exp(-C.p[2]/hs)*D*ln*(1-np.exp(-np.clip(q,-30,60)))/q;fg=1-np.exp(-od)
+    dm=np.where(dep>29000,cv2.erode(dep,np.ones((3,3),np.uint8)),dep);bb,hs=k['fog']
+    def fog(D):
+        q=dz*D/hs;q=np.where(np.abs(q)<1e-3,1e-3,q);return (1-np.exp(-bb*np.exp(-C.p[2]/hs)*D*ln*(1-np.exp(-np.clip(q,-30,60)))/q))[...,None]
     cs=(dirs@sun)/ln;g=(np.clip(cs*.5+.5,0,1)**2.2)[...,None];fc=np.array(k['fa'])*(1-g)+np.array(k['fs'])*g
-    if shot=='s4': night(img,dep,C,t)
-    img=img*(1-fg[...,None])+fc*fg[...,None]
-    hw,hh=W//2,H//2;dl=np.where(dep>29000,1e6,dep)[1::2,1::2].astype(F32)
+    bg=skyc(shot,dirs/ln[...,None],sun);fb=fog(26000.);bg=bg*(1-fb)+fc*fb;ff=fog(np.where(dm>29000,26000,dm));img=img*(1-ff)+fc*ff*al
+    hw,hh=W//2,H//2;inf=np.full((hh,hw),1e6,F32);dl=np.ascontiguousarray(np.where(dm>29000,1e6,dm)[1::2,1::2].astype(F32))
     for z0,z1,thr,sc,ex,sc_c,am,far,n,wind in k['cl']:
-        o=clouds(TX,C.p,C.r,C.u,C.f,C.tan,hh,hw,np.ascontiguousarray(dl),z0,z1,thr,sc,ex*4,t*wind+900,t*wind*.35+300,sun,np.array(sc_c),np.array(am),far,n,0,.00004,1500. if z1<400 else 0.)
-        o=cv2.GaussianBlur(o,(0,0),1.1);o=cv2.resize(o,(W,H),interpolation=cv2.INTER_LINEAR);img=img*(1-o[...,3:])+o[...,:3]
-    if shot=='s4': k=dict(k,ex=k['ex']*(1+.38*sm((t-32)/5)))
-    return img.astype(F32),k
+        def cl(D):
+            o=clouds(TX,C.p,C.r,C.u,C.f,C.tan,hh,hw,D,z0,z1,thr,sc,ex*4,t*wind+900,t*wind*.35+300,sun,np.array(sc_c),np.array(am),far,n,0,.00004,1500. if z1<400 else 0.)
+            return cv2.resize(cv2.GaussianBlur(o,(0,0),1.1),(W,H),interpolation=cv2.INTER_LINEAR)
+        o=cl(inf);bg=bg*(1-o[...,3:])+o[...,:3]
+        if z1<400: o=cl(dl);img=img*(1-o[...,3:])+o[...,:3]*al
+    img=np.ascontiguousarray((img+bg*(1-al)).astype(F32))
+    if shot=='s4': night(img,dep,C,t);k=dict(k,ex=k['ex']*(1+.38*sm((t-32)/5)))
+    return img,k
 def aces(x): return np.clip(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0,1)
 def look(img,k,shot):
     s=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA);br=s*np.clip((s.max(-1,keepdims=True)-(.75 if shot!='s4' else .30))/.8,0,1);br=np.minimum(br,6)
