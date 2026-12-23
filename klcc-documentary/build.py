@@ -263,8 +263,9 @@ def warp(p):
     return np.stack([x+60*np.sin(y/700+.6)+35*np.sin(y/260+x/900),y+55*np.sin(x/620+1.1)+30*np.sin(x/300-y/800)],-1)
 GX=[*np.arange(-6136,6137,118)];GY=[*np.arange(-2600,7601,104)]
 def in_park(p,m=0): return (-300-m<p[...,0])&(p[...,0]<340+m)&(-440-m<p[...,1])&(p[...,1]<100+m)
+XT=[]
 def city(kind,night,mats,rmat):
-    g=np.random.default_rng(21);c=M();trees=[]
+    g=np.random.default_rng(21);g2=np.random.default_rng(77);XT.clear();c=M();trees=[]
     def tower(p,w,d,h,a):
         col=(g.random(),g.random(),g.random(),g.random());ty=g.integers(0,7);x,y=p;k=dict(c=col,mcap=1)
         if p[0]**2+(p[1]+400)**2<1900**2 and ty not in(2,3):
@@ -286,7 +287,16 @@ def city(kind,night,mats,rmat):
         for iy in range(len(GY)-1):
             cx,cy=(GX[ix]+GX[ix+1])/2,(GY[iy]+GY[iy+1])/2;p=warp((cx,cy));r=np.hypot(p[0],p[1]);u=g.random(8)
             if in_park(p,55): continue
-            if -420<p[0]<470 and -640<p[1]<-440: trees+=[(*(warp((cx+g.uniform(-45,45),cy+g.uniform(-38,38)))),g.uniform(.6,1.1)) for _ in range(4 if night else 60)];continue
+            if -420<p[0]<470 and -640<p[1]<-440:
+                trees+=[(*(warp((cx+g.uniform(-45,45),cy+g.uniform(-38,38)))),g.uniform(.6,1.1)) for _ in range(4 if night else 60)]
+                if night and p[1]<-505:                       # low-rise + greenery, own RNG so the rest of the city stays put
+                    q=warp((cx+1,cy))-p;a=math.atan2(q[1],q[0]);full=g2.random()<.62
+                    for sx in(-34,0,34):
+                        for sy in(-24,24):
+                            if full and g2.random()<.85:
+                                b=warp((cx+sx,cy+sy));w,d,h=g2.uniform(20,30),g2.uniform(24,36),g2.uniform(8,24);k=dict(c=tuple(g2.random(4)),mcap=1);c.box(b[0],b[1],0,w,d,h,a,**k);c.box(b[0],b[1],h,w*.4,d*.35,3.2,a,m=1,c=k['c'])
+                    XT.extend([(*warp((cx+g2.uniform(-47,47),cy+g2.uniform(-40,40)*(1 if not full else 0)+(0 if not full else g2.choice([-41,0,41])))),g2.uniform(.5,1.)) for _ in range(22 if full else 60)])
+                continue
             if r>8200 or (3000<r<5200 and u[0]<.25): 
                 continue
             q=warp((cx+1,cy))-p;a=math.atan2(q[1],q[0])
@@ -419,7 +429,7 @@ def build(shot):
     if s2: ST.update(tw=tower_arrays(),sk=skeleton_arrays());site(st,gl,conc)
     else:
         tw=mesh_from('tower',tower_arrays(),[st,gl]);obj('T2',tw,(TX,0,0));obj('T1',tw,(-TX,0,0),sc=(-1,1,1));obj('bridge',bridge_mesh([st,gl]));trees+=park(night,st,gl)
-    rg=np.random.default_rng(1)
+    trees=trees+XT;rg=np.random.default_rng(1)
     for x,y,s in trees: obj('t',tm[rg.integers(4)],(x,y,0),rg.uniform(0,6.3),s*rg.uniform(.85,1.15))
     light(shot);cd=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);sc.camera=co;cd.sensor_fit='VERTICAL';cd.clip_start=1;cd.clip_end=60000
     sc.render.engine='CYCLES';c=sc.cycles;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL'
