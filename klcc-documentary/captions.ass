@@ -1,0 +1,109 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Cap,KLFont800,72,&H00FFFFFF,&H00FFFFFF,&H00181008,&H96000000,0,0,0,0,100,100,0,0,1,5,2,5,40,40,0,1
+Style: Eye,KLFont800,40,&H003FC8FF,&H00FFFFFF,&H28181008,&H96000000,0,0,0,0,100,100,6,0,1,3,1.5,5,40,40,0,1
+Style: Big,KLFont800,92,&H00FFFFFF,&H00FFFFFF,&H64181008,&H96000000,0,0,0,0,100,100,1,0,1,3,2.5,5,40,40,0,1
+Style: Sub,KLFont700,42,&H00FFFFFF,&H00FFFFFF,&H50181008,&H96000000,0,0,0,0,100,100,1,0,1,2.4,1.5,5,40,40,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 1,0:00:00.45,0:00:00.58,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Di{\c&HFFFFFF&} tengah-tengah
+Dialogue: 1,0:00:00.58,0:00:01.14,Cap,,0,0,0,,{\pos(540,1440)}Di {\c&H3FC8FF&}tengah-tengah{\c&HFFFFFF&}
+Dialogue: 1,0:00:01.14,0:00:01.40,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Ibu{\c&HFFFFFF&} Kota Kuala Lumpur
+Dialogue: 1,0:00:01.40,0:00:01.70,Cap,,0,0,0,,{\pos(540,1440)}Ibu {\c&H3FC8FF&}Kota{\c&HFFFFFF&} Kuala Lumpur
+Dialogue: 1,0:00:01.70,0:00:02.01,Cap,,0,0,0,,{\pos(540,1440)}Ibu Kota {\c&H3FC8FF&}Kuala{\c&HFFFFFF&} Lumpur
+Dialogue: 1,0:00:02.01,0:00:02.52,Cap,,0,0,0,,{\pos(540,1440)}Ibu Kota Kuala {\c&H3FC8FF&}Lumpur{\c&HFFFFFF&}
+Dialogue: 1,0:00:02.52,0:00:03.13,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}berdiri{\c&HFFFFFF&} megah
+Dialogue: 1,0:00:03.13,0:00:03.58,Cap,,0,0,0,,{\pos(540,1440)}berdiri {\c&H3FC8FF&}megah{\c&HFFFFFF&}
+Dialogue: 1,0:00:03.58,0:00:03.91,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}sebuah{\c&HFFFFFF&} mercu tanda
+Dialogue: 1,0:00:03.91,0:00:04.52,Cap,,0,0,0,,{\pos(540,1440)}sebuah {\c&H3FC8FF&}mercu tanda{\c&HFFFFFF&}
+Dialogue: 1,0:00:04.52,0:00:04.80,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}yang{\c&HFFFFFF&} menjadi kebanggaan
+Dialogue: 1,0:00:04.80,0:00:05.12,Cap,,0,0,0,,{\pos(540,1440)}yang {\c&H3FC8FF&}menjadi{\c&HFFFFFF&} kebanggaan
+Dialogue: 1,0:00:05.12,0:00:05.94,Cap,,0,0,0,,{\pos(540,1440)}yang menjadi {\c&H3FC8FF&}kebanggaan{\c&HFFFFFF&}
+Dialogue: 1,0:00:05.94,0:00:06.33,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}rakyat{\c&HFFFFFF&} Malaysia.
+Dialogue: 1,0:00:06.33,0:00:06.84,Cap,,0,0,0,,{\pos(540,1440)}rakyat {\c&H3FC8FF&}Malaysia.{\c&HFFFFFF&}
+Dialogue: 1,0:00:07.18,0:00:07.91,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Tetapi{\c&HFFFFFF&} tahukah anda,
+Dialogue: 1,0:00:07.91,0:00:08.42,Cap,,0,0,0,,{\pos(540,1440)}Tetapi {\c&H3FC8FF&}tahukah{\c&HFFFFFF&} anda,
+Dialogue: 1,0:00:08.42,0:00:08.94,Cap,,0,0,0,,{\pos(540,1440)}Tetapi tahukah {\c&H3FC8FF&}anda,{\c&HFFFFFF&}
+Dialogue: 1,0:00:09.22,0:00:09.48,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}menara{\c&HFFFFFF&} berkembar ini
+Dialogue: 1,0:00:09.48,0:00:09.96,Cap,,0,0,0,,{\pos(540,1440)}menara {\c&H3FC8FF&}berkembar{\c&HFFFFFF&} ini
+Dialogue: 1,0:00:09.96,0:00:10.20,Cap,,0,0,0,,{\pos(540,1440)}menara berkembar {\c&H3FC8FF&}ini{\c&HFFFFFF&}
+Dialogue: 1,0:00:10.20,0:00:10.50,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}mula{\c&HFFFFFF&} dibina
+Dialogue: 1,0:00:10.50,0:00:10.91,Cap,,0,0,0,,{\pos(540,1440)}mula {\c&H3FC8FF&}dibina{\c&HFFFFFF&}
+Dialogue: 1,0:00:10.91,0:00:11.09,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}pada{\c&HFFFFFF&} tahun 1993
+Dialogue: 1,0:00:11.09,0:00:11.39,Cap,,0,0,0,,{\pos(540,1440)}pada {\c&H3FC8FF&}tahun{\c&HFFFFFF&} 1993
+Dialogue: 1,0:00:11.39,0:00:12.08,Cap,,0,0,0,,{\pos(540,1440)}pada tahun {\c&H3FC8FF&}1993{\c&HFFFFFF&}
+Dialogue: 1,0:00:12.08,0:00:13.08,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}dan{\c&HFFFFFF&} siap sepenuhnya
+Dialogue: 1,0:00:13.08,0:00:13.44,Cap,,0,0,0,,{\pos(540,1440)}dan {\c&H3FC8FF&}siap{\c&HFFFFFF&} sepenuhnya
+Dialogue: 1,0:00:13.44,0:00:13.94,Cap,,0,0,0,,{\pos(540,1440)}dan siap {\c&H3FC8FF&}sepenuhnya{\c&HFFFFFF&}
+Dialogue: 1,0:00:13.94,0:00:14.13,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}pada{\c&HFFFFFF&} tahun 1998.
+Dialogue: 1,0:00:14.13,0:00:14.46,Cap,,0,0,0,,{\pos(540,1440)}pada {\c&H3FC8FF&}tahun{\c&HFFFFFF&} 1998.
+Dialogue: 1,0:00:14.46,0:00:15.62,Cap,,0,0,0,,{\pos(540,1440)}pada tahun {\c&H3FC8FF&}1998.{\c&HFFFFFF&}
+Dialogue: 1,0:00:16.13,0:00:17.28,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Keistimewaannya{\c&HFFFFFF&}
+Dialogue: 1,0:00:17.28,0:00:17.77,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}terletak{\c&HFFFFFF&} pada
+Dialogue: 1,0:00:17.77,0:00:17.97,Cap,,0,0,0,,{\pos(540,1440)}terletak {\c&H3FC8FF&}pada{\c&HFFFFFF&}
+Dialogue: 1,0:00:17.97,0:00:18.36,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}jambatan{\c&HFFFFFF&} udara
+Dialogue: 1,0:00:18.36,0:00:18.77,Cap,,0,0,0,,{\pos(540,1440)}jambatan {\c&H3FC8FF&}udara{\c&HFFFFFF&}
+Dialogue: 1,0:00:18.77,0:00:19.05,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}yang{\c&HFFFFFF&} menghubungkan
+Dialogue: 1,0:00:19.05,0:00:19.72,Cap,,0,0,0,,{\pos(540,1440)}yang {\c&H3FC8FF&}menghubungkan{\c&HFFFFFF&}
+Dialogue: 1,0:00:19.72,0:00:20.28,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}kedua-dua{\c&HFFFFFF&} menara
+Dialogue: 1,0:00:20.28,0:00:20.63,Cap,,0,0,0,,{\pos(540,1440)}kedua-dua {\c&H3FC8FF&}menara{\c&HFFFFFF&}
+Dialogue: 1,0:00:20.63,0:00:21.65,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}menjadikannya{\c&HFFFFFF&} antara
+Dialogue: 1,0:00:21.65,0:00:21.99,Cap,,0,0,0,,{\pos(540,1440)}menjadikannya {\c&H3FC8FF&}antara{\c&HFFFFFF&}
+Dialogue: 1,0:00:21.99,0:00:22.40,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}bangunan{\c&HFFFFFF&} paling ikonik
+Dialogue: 1,0:00:22.40,0:00:22.62,Cap,,0,0,0,,{\pos(540,1440)}bangunan {\c&H3FC8FF&}paling{\c&HFFFFFF&} ikonik
+Dialogue: 1,0:00:22.62,0:00:23.18,Cap,,0,0,0,,{\pos(540,1440)}bangunan paling {\c&H3FC8FF&}ikonik{\c&HFFFFFF&}
+Dialogue: 1,0:00:23.18,0:00:23.29,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}di{\c&HFFFFFF&} dunia.
+Dialogue: 1,0:00:23.29,0:00:23.86,Cap,,0,0,0,,{\pos(540,1440)}di {\c&H3FC8FF&}dunia.{\c&HFFFFFF&}
+Dialogue: 1,0:00:24.38,0:00:25.10,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Apabila{\c&HFFFFFF&} malam menjelma,
+Dialogue: 1,0:00:25.10,0:00:25.42,Cap,,0,0,0,,{\pos(540,1440)}Apabila {\c&H3FC8FF&}malam{\c&HFFFFFF&} menjelma,
+Dialogue: 1,0:00:25.42,0:00:26.24,Cap,,0,0,0,,{\pos(540,1440)}Apabila malam {\c&H3FC8FF&}menjelma,{\c&HFFFFFF&}
+Dialogue: 1,0:00:26.24,0:00:26.59,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}cahaya{\c&HFFFFFF&} yang menerangi
+Dialogue: 1,0:00:26.59,0:00:26.78,Cap,,0,0,0,,{\pos(540,1440)}cahaya {\c&H3FC8FF&}yang{\c&HFFFFFF&} menerangi
+Dialogue: 1,0:00:26.78,0:00:27.26,Cap,,0,0,0,,{\pos(540,1440)}cahaya yang {\c&H3FC8FF&}menerangi{\c&HFFFFFF&}
+Dialogue: 1,0:00:27.26,0:00:27.54,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}menara{\c&HFFFFFF&} ini menjadikan
+Dialogue: 1,0:00:27.54,0:00:27.80,Cap,,0,0,0,,{\pos(540,1440)}menara {\c&H3FC8FF&}ini{\c&HFFFFFF&} menjadikan
+Dialogue: 1,0:00:27.80,0:00:28.40,Cap,,0,0,0,,{\pos(540,1440)}menara ini {\c&H3FC8FF&}menjadikan{\c&HFFFFFF&}
+Dialogue: 1,0:00:28.40,0:00:28.68,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Kuala{\c&HFFFFFF&} Lumpur kelihatan
+Dialogue: 1,0:00:28.68,0:00:29.01,Cap,,0,0,0,,{\pos(540,1440)}Kuala {\c&H3FC8FF&}Lumpur{\c&HFFFFFF&} kelihatan
+Dialogue: 1,0:00:29.01,0:00:29.46,Cap,,0,0,0,,{\pos(540,1440)}Kuala Lumpur {\c&H3FC8FF&}kelihatan{\c&HFFFFFF&}
+Dialogue: 1,0:00:29.46,0:00:29.88,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}begitu{\c&HFFFFFF&} memukau.
+Dialogue: 1,0:00:29.88,0:00:30.86,Cap,,0,0,0,,{\pos(540,1440)}begitu {\c&H3FC8FF&}memukau.{\c&HFFFFFF&}
+Dialogue: 1,0:00:30.98,0:00:31.77,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}KLCC{\c&HFFFFFF&} bukan sekadar
+Dialogue: 1,0:00:31.77,0:00:32.10,Cap,,0,0,0,,{\pos(540,1440)}KLCC {\c&H3FC8FF&}bukan{\c&HFFFFFF&} sekadar
+Dialogue: 1,0:00:32.10,0:00:32.51,Cap,,0,0,0,,{\pos(540,1440)}KLCC bukan {\c&H3FC8FF&}sekadar{\c&HFFFFFF&}
+Dialogue: 1,0:00:32.51,0:00:32.90,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}bangunan{\c&HFFFFFF&} tinggi.
+Dialogue: 1,0:00:32.90,0:00:33.65,Cap,,0,0,0,,{\pos(540,1440)}bangunan {\c&H3FC8FF&}tinggi.{\c&HFFFFFF&}
+Dialogue: 1,0:00:33.65,0:00:33.85,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Ia{\c&HFFFFFF&} adalah
+Dialogue: 1,0:00:33.85,0:00:34.08,Cap,,0,0,0,,{\pos(540,1440)}Ia {\c&H3FC8FF&}adalah{\c&HFFFFFF&}
+Dialogue: 1,0:00:34.08,0:00:34.54,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}simbol{\c&HFFFFFF&} kemajuan,
+Dialogue: 1,0:00:34.54,0:00:35.47,Cap,,0,0,0,,{\pos(540,1440)}simbol {\c&H3FC8FF&}kemajuan,{\c&HFFFFFF&}
+Dialogue: 1,0:00:35.47,0:00:36.51,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}kebanggaan,{\c&HFFFFFF&}
+Dialogue: 1,0:00:36.51,0:00:36.55,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}dan{\c&HFFFFFF&} identiti Malaysia.
+Dialogue: 1,0:00:36.55,0:00:37.18,Cap,,0,0,0,,{\pos(540,1440)}dan {\c&H3FC8FF&}identiti{\c&HFFFFFF&} Malaysia.
+Dialogue: 1,0:00:37.18,0:00:37.69,Cap,,0,0,0,,{\pos(540,1440)}dan identiti {\c&H3FC8FF&}Malaysia.{\c&HFFFFFF&}
+Dialogue: 1,0:00:38.21,0:00:38.52,Cap,,0,0,0,,{\pos(540,1440)}{\fscx94\fscy94\t(0,90,\fscx100\fscy100)}{\c&H3FC8FF&}Inilah{\c&HFFFFFF&} kebanggaan kita.
+Dialogue: 1,0:00:38.52,0:00:39.25,Cap,,0,0,0,,{\pos(540,1440)}Inilah {\c&H3FC8FF&}kebanggaan{\c&HFFFFFF&} kita.
+Dialogue: 1,0:00:39.25,0:00:39.68,Cap,,0,0,0,,{\pos(540,1440)}Inilah kebanggaan {\c&H3FC8FF&}kita.{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.50,0:00:05.20,Eye,,0,0,0,,{\fad(450,450)\move(540,266,540,250,0,700)}KUALA LUMPUR, MALAYSIA
+Dialogue: 0,0:00:00.62,0:00:05.20,Big,,0,0,0,,{\fad(450,450)\move(540,398,540,382,0,700)\fs82}MENARA BERKEMBAR\NPETRONAS
+Dialogue: 0,0:00:00.74,0:00:05.20,Sub,,0,0,0,,{\fad(450,450)\move(540,537,540,521,0,700)}Mercu tanda negara
+Dialogue: 0,0:00:08.40,0:00:12.60,Eye,,0,0,0,,{\fad(450,450)\move(540,266,540,250,0,700)}SEJARAH PEMBINAAN
+Dialogue: 0,0:00:08.52,0:00:12.60,Big,,0,0,0,,{\fad(450,450)\move(540,370,540,354,0,700)\fs118}1993 – 1998
+Dialogue: 0,0:00:08.64,0:00:12.60,Sub,,0,0,0,,{\fad(450,450)\move(540,483,540,467,0,700)}88 tingkat  •  452 meter
+Dialogue: 0,0:00:16.50,0:00:21.00,Eye,,0,0,0,,{\fad(450,450)\move(540,266,540,250,0,700)}JAMBATAN UDARA
+Dialogue: 0,0:00:16.62,0:00:21.00,Big,,0,0,0,,{\fad(450,450)\move(540,367,540,351,0,700)\fs112}SKYBRIDGE
+Dialogue: 0,0:00:16.74,0:00:21.00,Sub,,0,0,0,,{\fad(450,450)\move(540,476,540,460,0,700)}Tingkat 41 & 42  •  170 meter dari tanah
+Dialogue: 0,0:00:24.80,0:00:29.20,Eye,,0,0,0,,{\fad(450,450)\move(540,78,540,62,0,700)}TAMAN KLCC
+Dialogue: 0,0:00:24.92,0:00:29.20,Big,,0,0,0,,{\fad(450,450)\move(540,146,540,130,0,700)\fs58}KLCC WAKTU MALAM
+Dialogue: 0,0:00:35.00,0:00:39.50,Eye,,0,0,0,,{\fad(450,450)\move(540,166,540,150,0,700)}SIMBOL KEMAJUAN
+Dialogue: 0,0:00:35.12,0:00:39.50,Big,,0,0,0,,{\fad(450,450)\move(540,317,540,301,0,700)\fs98}KEBANGGAAN\NMALAYSIA
+Dialogue: 0,0:00:35.24,0:00:39.50,Sub,,0,0,0,,{\fad(450,450)\move(540,475,540,459,0,700)}Menara Berkembar Petronas, KLCC
