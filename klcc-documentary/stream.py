@@ -2,7 +2,7 @@
 import os,sys,time,cv2
 from post import frame,SHOTS,STEP
 d,o=sys.argv[1:3];os.makedirs(o,exist_ok=True);N=1200
-KEYS={'s1':range(0,252,3),'s2':range(230,492,2),'s3':range(470,732,2),'s4':range(711,1203,3)}
+KEYS={'s1':range(0,252,3),'s2':range(231,490),'s3':range(470,732,2),'s4':range(711,1203,3)}
 def need(f):
     r=[]
     for s,(a,b) in SHOTS.items():

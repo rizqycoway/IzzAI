@@ -131,7 +131,7 @@ def load(d,shot,f):
         if len(_c)>8: _c.pop(next(iter(_c)))
         _c[k]=(np.ascontiguousarray(c),np.ascontiguousarray(z))
     return _c[k]
-STEP={'s1':3,'s2':2,'s3':2,'s4':3}
+STEP={'s1':3,'s2':1,'s3':2,'s4':3}
 def beauty(d,shot,f,step):
     step=step or STEP[shot]
     a,b=(int(round(x*30)) for x in SHOTS[shot]);B=Cam(shot,f/30);lo=f-f%step
