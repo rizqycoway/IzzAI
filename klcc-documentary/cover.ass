@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Eye,KLFont800,84,&H003FC8FF,&H0,&H00200C04,&H80000000,0,0,0,0,100,100,6,0,1,4,3,5,0,0,0,1
+Style: Big,KLFont800,290,&H00FFFFFF,&H0,&H00200C04,&H80000000,0,0,0,0,100,100,0,0,1,6,5,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:09.00,Eye,,0,0,0,,{\pos(540,290)}TAHUKAH ANDA?
+Dialogue: 0,0:00:00.00,0:00:09.00,Big,,0,0,0,,{\pos(540,432)}KLCC
+Dialogue: 0,0:00:00.00,0:00:09.00,Eye,,0,0,0,,{\pos(540,568)\fs62\sp1\c&HFFFFFF&}Dibina 1993 – 1998
