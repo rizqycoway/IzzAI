@@ -105,5 +105,5 @@ const SC=[
     for(const s of[-1,1])path(c,`M ${s*160},-120 L ${s*136},-138 L ${-s*112},36 L ${-s*76},40 Z`,'#8a5a30',7);
     for(const s of[-1,1]){path(c,`M 0,-112 C ${s*50},-168 ${s*120},-176 ${s*186},-168 L ${s*176},-128 C ${s*110},-138 ${s*50},-126 0,-76 Z`,'#1f6b4c',7);const o=outC((t-44.1)/.8);path(c,`M 0,-122 C ${s*50},${-182*o-0} ${s*116},${-190} ${s*172},-182 L ${s*162},-142 C ${s*106},-150 ${s*48},-138 0,-90 Z`,'#fffaf0',6);for(let k=0;k<3;k++){c.beginPath();c.moveTo(s*28,-128+k*11);c.quadraticCurveTo(s*80,-172+k*11,s*146,-168+k*10);ink(c,0,3,'#8c8068')}}});
   badge(c,'Surah Al-Kahfi, ayat 71–79',show(t,46.0));
-  ayat(c,752,520,590,'AL-KAHFI : 79','وَكَانَ وَرَاءَهُمْ مَلِكٌ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًا','“...di belakang mereka nanti ada seorang raja yang merampas tiap-tiap sebuah perahu yang tidak cacat.”','Terjemahan: Abdullah Basmeih',show(t,47.2))}}];
+  ayat(c,752,520,590,'AL-KAHFI : 79','وَرَآءَهُم مَّلِكٌ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًا ۝٧٩','“...di belakang mereka nanti ada seorang raja yang merampas tiap-tiap sebuah perahu yang tidak cacat.”','Terjemahan: Abdullah Basmeih',show(t,47.2))}}];
 function shoreR(c,t,X){c.save();shore(c,1610,'#ecc88f','#d0a566',t,X>600);c.restore()}
