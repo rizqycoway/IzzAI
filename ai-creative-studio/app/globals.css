@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/young-serif/400.css";
+
+@theme {
+  --color-ink: #232120;
+  --color-panel: #2a2826;
+  --color-card: #35332f;
+  --color-raised: #413e3a;
+  --color-line: #4b4742;
+  --color-cream: #f4ead8;
+  --color-beige: #d3bd97;
+  --color-mute: #b5ac9e;
+  --color-good: #a9c596;
+  --color-warn: #e7c06f;
+  --color-bad: #eba58c;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-title: "Young Serif", Georgia, serif;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-ink text-cream font-sans text-[15px] leading-relaxed antialiased; }
+  h1, h2 { @apply font-title font-normal leading-tight text-balance; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-beige); outline-offset: 2px; }
+  ::selection { background: var(--color-beige); color: var(--color-ink); }
+  dialog::backdrop { background: rgb(20 18 17 / 0.72); }
+}
+
+@layer components {
+  .field { @apply block w-full rounded-lg border border-line bg-ink px-3 py-2.5 text-cream placeholder:text-mute/70 focus:border-beige focus:outline-none; }
+  /* Four corner ticks, like the framing marks in a viewfinder. Used only where a picture goes. */
+  .frame { position: relative; --tick: color-mix(in srgb, var(--color-beige) 75%, transparent); }
+  .frame::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      linear-gradient(var(--tick) 0 0) 0 0 / 14px 1px, linear-gradient(var(--tick) 0 0) 0 0 / 1px 14px,
+      linear-gradient(var(--tick) 0 0) 100% 0 / 14px 1px, linear-gradient(var(--tick) 0 0) 100% 0 / 1px 14px,
+      linear-gradient(var(--tick) 0 0) 0 100% / 14px 1px, linear-gradient(var(--tick) 0 0) 0 100% / 1px 14px,
+      linear-gradient(var(--tick) 0 0) 100% 100% / 14px 1px, linear-gradient(var(--tick) 0 0) 100% 100% / 1px 14px;
+    background-repeat: no-repeat;
+  }
+  .develop { background: linear-gradient(100deg, var(--color-panel) 35%, var(--color-raised) 50%, var(--color-panel) 65%) 0 0 / 300% 100%; animation: develop 2.2s linear infinite; }
+}
+@keyframes develop { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

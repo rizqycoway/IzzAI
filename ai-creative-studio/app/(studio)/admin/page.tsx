@@ -1,0 +1,48 @@
+"use client";
+import { useState } from "react";
+import useSWR from "swr";
+import { useLocale, useT } from "@/components/i18n";
+import { Badge, Button, Choices, ErrorNote, LinkButton, Loading, PageHeader, Panel, SelectField, Switch, TextField, useAction } from "@/components/ui";
+import { UsageChart, type Day } from "@/components/usage-chart";
+import { api, type Profile } from "@/lib/client";
+
+type User = { id: string; email: string; display_name: string; role: "user" | "admin"; is_suspended: boolean; daily_image_quota: number | null; created_at: string; images: number; bytes: number };
+type Data = { users: User[]; byDay: Day[]; byModel: { provider_name: string; model_id: string; operation: string; requests: number; succeeded: number; failed: number; images: number; cost_unit: string | null; cost_total: number | null; uncosted: number }[];
+  failed: { id: string; created_at: string; error_code: string; error_message: string; title: string; user: { email: string } | null; provider: { name: string } | null }[]; settings: { daily_image_quota: number; max_active_jobs: number; signups_open: boolean } };
+const size = (b: number) => (b < 1048576 ? `${(b / 1024).toFixed(0)} KB` : b < 1073741824 ? `${(b / 1048576).toFixed(1)} MB` : `${(b / 1073741824).toFixed(2)} GB`);
+const TH = "py-2 pr-4 text-left font-medium text-mute"; const TD = "py-2.5 pr-4 align-middle";
+
+export default function Admin() {
+  const t = useT(); const [tab, setTab] = useState("usage"); const [days, setDays] = useState("14");
+  const { data, error, mutate } = useSWR<Data>(`/api/admin/overview?days=${days}`, api, { keepPreviousData: true });
+  return (
+    <><PageHeader title={t("Pentadbiran", "Admin dashboard")}><LinkButton href="/api-manager">{t("Penyedia dan kunci API", "Providers and API keys")}</LinkButton></PageHeader>
+      <div className="mb-6"><Choices label={t("Bahagian", "Section")} value={tab} onChange={setTab} options={[{ id: "usage", label: t("Penggunaan", "Usage") }, { id: "users", label: t("Pengguna dan storan", "Users and storage") }, { id: "failed", label: t("Kerja gagal", "Failed jobs") }, { id: "system", label: t("Tetapan sistem", "System settings") }]} /></div>
+      {error ? <ErrorNote error={error} retry={() => mutate()} /> : !data ? <Loading /> : tab === "usage" ? <Usage data={data} days={days} setDays={setDays} /> : tab === "users" ? <Users users={data.users} refresh={() => mutate()} standard={data.settings.daily_image_quota} /> : tab === "failed" ? <Failed rows={data.failed} /> : <System value={data.settings} refresh={() => mutate()} />}</>
+  );
+}
+function Usage({ data, days, setDays }: { data: Data; days: string; setDays: (v: string) => void }) {
+  const t = useT();
+  return <div className="space-y-6"><div className="w-44"><SelectField label={t("Tempoh", "Period")} value={days} onChange={setDays}>{[7, 14, 30, 90].map((n) => <option key={n} value={n}>{n} {t("hari", "days")}</option>)}</SelectField></div>
+    <Panel><h2 className="mb-4 text-lg">{t("Permintaan API setiap hari", "API requests per day")}</h2><UsageChart days={data.byDay} /></Panel>
+    <Panel><h2 className="mb-3 text-lg">{t("Mengikut model", "By model")}</h2>{data.byModel.length ? <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b border-line">{[t("Penyedia dan model", "Provider and model"), t("Permintaan", "Requests"), t("Berjaya", "Succeeded"), t("Gagal", "Failed"), t("Gambar", "Images"), t("Kos dilaporkan", "Reported cost")].map((h) => <th key={h} className={TH}>{h}</th>)}</tr></thead><tbody className="divide-y divide-line/60 tabular-nums">{data.byModel.map((m, i) => <tr key={i}><td className={TD}>{m.provider_name}<br /><span className="text-mute">{m.model_id}</span></td><td className={TD}>{m.requests}</td><td className={TD}>{m.succeeded}</td><td className={TD}>{m.failed}</td><td className={TD}>{m.images}</td><td className={TD}>{m.cost_total === null ? t("Tidak diketahui", "Unknown") : `${m.cost_total} ${m.cost_unit}`}{m.cost_total !== null && m.uncosted > 0 && <span className="block text-mute">{m.uncosted} {t("tidak diketahui", "unknown")}</span>}</td></tr>)}</tbody></table></div> : <p className="text-mute">{t("Tiada permintaan dalam tempoh ini.", "No requests in this period.")}</p>}</Panel></div>;
+}
+function Users({ users, refresh, standard }: { users: User[]; refresh: () => Promise<unknown>; standard: number }) {
+  const t = useT(); const { run, confirm } = useAction(); const { data: me } = useSWR<Profile>("/api/me", api); const [edits, setEdits] = useState<Record<string, string>>({});
+  const save = (id: string, body: object, done: string) => run("u", async () => { await api(`/api/admin/users/${id}`, "PATCH", body); await refresh(); }, done); const total = users.reduce((s, u) => s + Number(u.bytes), 0);
+  return <Panel><p className="mb-3 text-mute">{users.length} {t("pengguna", "users")}, {size(total)} {t("storan digunakan", "of storage used")}</p><div className="overflow-x-auto"><table className="w-full min-w-[820px] text-sm"><thead><tr className="border-b border-line">{[t("Pengguna", "User"), t("Gambar", "Images"), t("Storan", "Storage"), t("Kuota harian", "Daily quota"), ""].map((h, i) => <th key={i} className={TH}>{h}</th>)}</tr></thead><tbody className="divide-y divide-line/60">{users.map((u) => { const q = edits[u.id] ?? (u.daily_image_quota === null ? "" : String(u.daily_image_quota)); return <tr key={u.id}>
+    <td className={TD}><span className="flex items-center gap-2">{u.display_name || u.email}{u.role === "admin" && <Badge>{t("Pentadbir", "Admin")}</Badge>}{u.is_suspended && <Badge tone="bad">{t("Digantung", "Suspended")}</Badge>}</span><span className="text-mute">{u.email}</span></td><td className={`${TD} tabular-nums`}>{u.images}</td><td className={`${TD} tabular-nums`}>{size(Number(u.bytes))}</td>
+    <td className={TD}><form className="flex items-center gap-1" onSubmit={(e) => { e.preventDefault(); save(u.id, { daily_image_quota: q === "" ? null : Number(q) }, t("Kuota disimpan", "Quota saved")); setEdits({}); }}><input className="field w-24" type="number" min={0} aria-label={t(`Kuota untuk ${u.email}`, `Quota for ${u.email}`)} placeholder={String(standard)} value={q} onChange={(e) => setEdits({ ...edits, [u.id]: e.target.value })} />{u.id in edits && <Button type="submit">{t("Simpan", "Save")}</Button>}</form></td>
+    <td className={TD}>{u.id !== me?.id && <span className="flex justify-end gap-1"><Button look="ghost" onClick={async () => { const admin = u.role !== "admin"; if (await confirm({ title: admin ? t("Jadikan pentadbir?", "Make administrator?") : t("Buang akses pentadbir?", "Remove administrator access?"), body: admin ? t(`${u.email} akan boleh mengurus kunci API dan semua pengguna.`, `${u.email} will be able to manage API keys and all users.`) : u.email, action: admin ? t("Jadikan pentadbir", "Make admin") : t("Buang akses", "Remove access") })) save(u.id, { role: admin ? "admin" : "user" }, t("Peranan ditukar", "Role changed")); }}>{u.role === "admin" ? t("Buang akses", "Remove access") : t("Jadikan pentadbir", "Make admin")}</Button>
+      <Button look="ghost" onClick={async () => { if (u.is_suspended || (await confirm({ title: t("Gantung akaun ini?", "Suspend this account?"), body: t(`${u.email} tidak akan dapat log masuk atau menjana gambar.`, `${u.email} won't be able to log in or generate images.`), action: t("Gantung akaun", "Suspend account") }))) save(u.id, { is_suspended: !u.is_suspended }, u.is_suspended ? t("Akaun dipulihkan", "Account restored") : t("Akaun digantung", "Account suspended")); }}>{u.is_suspended ? t("Pulihkan", "Restore") : t("Gantung", "Suspend")}</Button></span>}</td></tr>; })}</tbody></table></div></Panel>;
+}
+function Failed({ rows }: { rows: Data["failed"] }) {
+  const t = useT(); const locale = useLocale();
+  return <Panel>{rows.length ? <ul className="divide-y divide-line/60 text-sm">{rows.map((r) => <li key={r.id} className="py-3"><p className="flex flex-wrap items-center gap-2"><Badge tone="bad">{r.error_code}</Badge><span>{r.provider?.name ?? t("Penyedia dipadam", "Deleted provider")}</span><span className="ml-auto text-mute">{new Date(r.created_at).toLocaleString(locale === "ms" ? "ms-MY" : "en-GB")}</span></p><p className="mt-1 break-words">{r.error_message}</p><p className="text-mute">{r.user?.email}</p></li>)}</ul> : <p className="text-mute">{t("Tiada kerja gagal.", "No failed jobs.")}</p>}</Panel>;
+}
+function System({ value, refresh }: { value: Data["settings"]; refresh: () => Promise<unknown> }) {
+  const t = useT(); const { run, busy } = useAction(); const [f, setF] = useState({ quota: String(value.daily_image_quota), jobs: String(value.max_active_jobs), open: value.signups_open });
+  return <Panel className="max-w-xl"><form className="space-y-5" onSubmit={(e) => { e.preventDefault(); run("s", async () => { await api("/api/admin/settings", "PATCH", { daily_image_quota: Number(f.quota), max_active_jobs: Number(f.jobs), signups_open: f.open }); await refresh(); }, t("Tetapan sistem disimpan", "System settings saved")); }}>
+    <TextField type="number" min={0} max={100000} required label={t("Kuota gambar harian setiap pengguna", "Daily images per user")} value={f.quota} onChange={(quota) => setF({ ...f, quota })} /><TextField type="number" min={1} max={50} required label={t("Kerja serentak setiap pengguna", "Jobs at once per user")} value={f.jobs} onChange={(jobs) => setF({ ...f, jobs })} />
+    <Switch label={t("Benarkan pendaftaran baharu", "Allow new sign-ups")} checked={f.open} onChange={(open) => setF({ ...f, open })} /><Button type="submit" look="primary" busy={!!busy}>{t("Simpan tetapan sistem", "Save system settings")}</Button></form></Panel>;
+}
