@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="Stickman melambai">
+  <style>
+    .fore { transform-origin: 292px 176px; animation: wave 1.25s ease-in-out infinite alternate; }
+    .upper { transform-origin: 200px 290px; animation: breathe 2.5s ease-in-out infinite alternate; }
+    @keyframes wave { from { transform: rotate(-22deg) } to { transform: rotate(20deg) } }
+    @keyframes breathe { from { transform: scaleY(1) } to { transform: scaleY(1.015) } }
+    @media (prefers-reduced-motion: reduce) { .fore, .upper { animation: none } }
+  </style>
+  <rect width="400" height="480" fill="#f6efe0"/>
+  <g fill="none" stroke="#2b2723" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 425H350" stroke-width="4" opacity=".45"/>
+    <path id="kaki" d="M150 420L168 354L200 290L232 354L250 420"/>
+    <g class="upper">
+      <path id="badan" d="M200 148V290"/>
+      <path id="tangan-kiri" d="M200 178L152 226L136 284"/>
+      <path id="lengan-kanan" d="M200 178L292 176" />
+      <path id="tangan-kanan" class="fore" d="M292 176L300 108"/>
+      <circle id="kepala" cx="200" cy="106" r="42" fill="#e4572e" stroke="none"/>
+    </g>
+  </g>
+</svg>
