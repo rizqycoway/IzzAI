@@ -236,7 +236,7 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
   <div><a class="logo" href="#utama"><span class="face"></span>Coway<br>Endang &amp; Aisya</a><p>Penapis air, penapis udara dan peralatan rumah dengan bayaran bulanan.</p></div>
   <div><h3>Pautan</h3><ul><li><a href="#utama">Utama</a></li><li><a href="#kami">Tentang kami</a></li><li><a href="#kenapa">Kenapa Coway</a></li></ul></div>
   <div><h3>Produk</h3><ul><li><a href="#produk" data-tab="0">Penapis air</a></li><li><a href="#produk" data-tab="1">Penapis udara</a></li><li><a href="#rumah">Peralatan rumah</a></li></ul></div>
-  <div><h3>PM Endang/Aisya</h3><div class="acts" style="margin-top:4px" data-pm="produk Coway"></div></div>
+  <div><h3>PM Endang/Aisya</h3><div class="acts" style="margin-top:4px" data-pm="produk Coway"></div><p id="nombor" style="margin-top:12px"></p></div>
  </div>
  <p class="kecil">Harga dan promosi tertakluk kepada terma Coway dan boleh berubah, jadi sahkan sebelum mendaftar. Ini bukan laman web rasmi Coway Malaysia. Nama, gambar dan tanda dagangan produk adalah milik Coway.</p>
 </footer>
@@ -247,8 +247,8 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
    Nombor WhatsApp: kod negara, tanpa + atau sengkang. Contoh "60123456789".
    Kalau kosong, WhatsApp akan minta pelanggan pilih penerima sendiri. */
 const PM = [
-  { nama: "Endang", wa: "" },
-  { nama: "Aisya",  wa: "" },
+  { nama: "Endang", wa: "60123490567", papar: "012-349 0567" },
+  { nama: "Aisya",  wa: "60107860993", papar: "010-786 0993" },
 ];
 /* Produk dalam slider hero */
 const HERO = ["ombak", "neon", "ais", "lombok3"];
@@ -296,6 +296,8 @@ document.querySelector("#hero .track").insertAdjacentHTML("beforeend", HERO.map(
   `<div class="h"><div><h2>${p[2]}</h2><p class="rm">RM${p[4]}<small>/bulan</small></p><p>${p[5]}</p><div class="acts">${pm("Coway " + p[2])}</div></div><div class="stage"><img src="img/${p[0]}.webp" alt="${p[1]} Coway ${p[2]}" loading="lazy"></div></div>`).join(""));
 $("lagi").innerHTML = P.filter(p => p[1] === RUMAH).map(p =>
   `<article class="home"><img src="img/${p[0]}.webp" alt="${p[2]} Coway" loading="lazy" style="object-position:${p[7] || "50% 30%"}"><div><h3>${p[2]}</h3><p class="ayat">${p[5]}</p>${senarai(p[6])}${kaki(p)}</div></article>`).join("");
+
+$("nombor").innerHTML = PM.filter(o => o.papar).map(o => `${o.nama}: ${o.papar}`).join("<br>");
 
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const ulang = [];
