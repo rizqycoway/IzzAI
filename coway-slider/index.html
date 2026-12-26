@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Coway Endang & Aisya</title>
-<meta name="claude:search" content="Laman web slider untuk 24 produk Coway: penapis air, penapis udara dan peralatan rumah, dengan harga bulanan, ciri dan promosi RM20 sebulan untuk 7 bulan pertama. Leret kad produk dan PM Endang atau Aisya melalui WhatsApp. Rekaan jalur biru diraja dengan aksen emas. Katalog produk, landing page, product carousel.">
+<meta name="claude:search" content="Laman web slider untuk 38 produk Coway: penapis air, penapis udara, tilam, kerusi urut, aircond, mesin basuh dan peti ais, dengan harga bulanan, ciri dan promosi RM20 sebulan untuk 7 bulan pertama. Leret kad produk dan PM Endang atau Aisya melalui WhatsApp. Rekaan jalur biru diraja dengan aksen emas. Katalog produk, landing page, product carousel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Urbanist;src:url(fonts/urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -48,7 +48,7 @@ header nav a:hover{color:var(--gold)}
 .h.kami .stage img{height:auto;max-height:94%;width:auto;max-width:100%;margin:0;filter:none;-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
 .stamp{position:absolute;z-index:2;right:-34px;top:7%;width:122px;height:122px;transform:rotate(-8deg);background:#06347fcc;border-radius:50%}
 .arrow{position:absolute;z-index:3;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;background:#052a6bcc}
-.arrow:hover{background:var(--btn)}.arrow:disabled{opacity:.3;cursor:default}
+.arrow:hover{background:var(--btn)}.arrow:disabled{opacity:.3;cursor:default}.wrap:not(:has(.arrow:enabled)) .arrow{display:none}
 .prev{left:max(12px,calc(50vw - 680px))}.next{right:max(12px,calc(50vw - 680px))}
 .dots{position:absolute;z-index:3;bottom:4px;left:50%;translate:-50%;display:flex}
 .dots button{width:30px;height:30px;display:grid;place-items:center}
@@ -73,12 +73,15 @@ header nav a:hover{color:var(--gold)}
 .top{text-align:center;margin-bottom:24px}
 .kick{color:var(--gold);font-weight:700}
 .top h2,.cerita h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:850;text-wrap:balance}
-.tabs{display:flex;justify-content:center;gap:8px;margin-top:18px}
-.tabs button{min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--line);font-weight:700}
+.tabs{position:relative;display:flex;gap:8px;margin:18px calc(-1*var(--gut)) 0;padding:3px var(--gut);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button:first-child{margin-left:auto}.tabs button:last-child{margin-right:auto}
+.tabs button{flex:none;min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--line);font-weight:700}
 .tabs [aria-pressed=true]{background:#fff;color:#06347f;border-color:#fff}
 .wrap{position:relative}
 .wrap .track{gap:16px;padding:3px;margin:-3px}
 .card{flex:0 0 calc((100% - 64px)/5);scroll-snap-align:start;scroll-margin-left:3px;background:linear-gradient(#0a3f8f,var(--card) 45%);border:1px solid #3f74c2;border-radius:10px;padding:18px 14px 14px;display:flex;flex-direction:column;text-align:center}
+.card:first-child{margin-left:auto}.card:last-child{margin-right:auto}
+.model{font-size:14px;color:var(--soft)}
 .card>img{height:178px;width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 7px 6px #02174280);margin-bottom:14px}
 .card h3{font-size:22px;font-weight:800;line-height:1.15}
 .card .ayat{color:#ffd9a6;font-size:15px;line-height:1.35;margin-top:4px;text-wrap:balance}
@@ -102,13 +105,11 @@ header nav a:hover{color:var(--gold)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1000px;margin:auto;position:relative}
 .steps li{background:#fff;color:#0b2454;border-radius:10px;padding:20px 22px}
 .steps h3{font-size:20px;line-height:1.25;color:#06347f}.steps p{margin-top:4px}
-.home{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;scroll-margin-left:3px;background:var(--card);border:1px solid #3f74c2;border-radius:10px;overflow:clip;display:flex;flex-direction:column}
-.home>img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.home>div{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.home h3{font-size:23px;line-height:1.15}
-.home .ayat{color:#ffd9a6;margin-top:4px}
-.home ul{color:var(--soft);font-size:15px;margin:8px 0 14px;display:grid;gap:3px}
-.home .rm{margin-top:auto;font-size:31px;font-weight:850;line-height:1.1}.home .rm small{font-size:15px}
+.home{position:relative;flex:0 0 calc((100% - 48px)/4);aspect-ratio:4/5;scroll-snap-align:start;scroll-margin-left:3px;border:1px solid #3f74c2;border-radius:10px;overflow:clip;display:flex;align-items:flex-end}
+.home>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.home:hover>img{transform:scale(1.04)}
+.home>div{position:relative;width:100%;padding:70px 18px 18px;background:linear-gradient(#0000,#031c4ff2 58%)}
+.home h3{font-size:25px;line-height:1.15}.home p{color:#ffd9a6;font-weight:650}
 footer{background:#021a49;padding:40px var(--gut) 28px}
 .f{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:28px}
 footer h3{font-size:16px;margin-bottom:8px}
@@ -138,7 +139,7 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
 }
 @media(max-width:600px){
  #promo{grid-template-columns:minmax(0,1fr)}
- .card{flex-basis:78%}.home{flex-basis:86%}.card>img{height:200px}
+ .card{flex-basis:78%}.home{flex-basis:70%}.card>img{height:200px}
  .pm .btn{font-size:16px}
  .acts .btn{flex:1;padding:0 12px}
  .why{grid-template-columns:minmax(0,1fr);gap:18px}.why li,.why li:first-child,.why li:nth-child(3){border:0;padding:0}
@@ -164,7 +165,7 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
 
 <header>
  <a class="logo" href="#utama"><span class="face"></span>Coway<br>Endang &amp; Aisya</a>
- <nav aria-label="Menu utama"><a href="#promo">Promosi RM20</a><a href="#produk">Produk</a><a href="#kami">Tentang kami</a><a href="#kenapa">Kenapa Coway</a><a href="#rumah">Rumah</a></nav>
+ <nav aria-label="Menu utama"><a href="#promo">Promosi RM20</a><a href="#produk">Produk</a><a href="#kami">Tentang kami</a><a href="#kenapa">Kenapa Coway</a><a href="#rumah">Kategori</a></nav>
  <a class="btn blue" href="#hubungi"><svg class="i" aria-hidden="true"><use href="#wa"/></svg>PM kami</a>
 </header>
 
@@ -195,7 +196,7 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
 </section>
 
 <section class="band royal" id="produk">
- <div class="top"><p class="kick">Pilihan produk</p><h2>Penapis Coway untuk setiap ruang</h2><div class="tabs" id="tabs"></div></div>
+ <div class="top"><p class="kick">Pilihan produk</p><h2>Semua produk Coway</h2><div class="tabs" id="tabs"></div></div>
  <div class="wrap" data-slider><div class="track" id="kad" tabindex="0" aria-label="Leret untuk lihat produk"></div></div>
 </section>
 
@@ -226,8 +227,8 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
 </section>
 
 <section class="band royal" id="rumah">
- <div class="top"><p class="kick">Untuk seluruh rumah</p><h2>Lagi produk Coway</h2></div>
- <div class="wrap" data-slider><div class="track" id="lagi" tabindex="0" aria-label="Leret untuk lihat produk rumah"></div></div>
+ <div class="top"><p class="kick">Untuk seluruh rumah</p><h2>Bukan penapis sahaja</h2></div>
+ <div class="wrap" data-slider><div class="track" id="lagi" tabindex="0" aria-label="Leret untuk lihat kategori"></div></div>
 </section>
 </main>
 
@@ -235,7 +236,7 @@ footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
  <div class="f">
   <div><a class="logo" href="#utama"><span class="face"></span>Coway<br>Endang &amp; Aisya</a><p>Penapis air, penapis udara dan peralatan rumah dengan bayaran bulanan.</p></div>
   <div><h3>Pautan</h3><ul><li><a href="#utama">Utama</a></li><li><a href="#kami">Tentang kami</a></li><li><a href="#kenapa">Kenapa Coway</a></li></ul></div>
-  <div><h3>Produk</h3><ul><li><a href="#produk" data-tab="0">Penapis air</a></li><li><a href="#produk" data-tab="1">Penapis udara</a></li><li><a href="#rumah">Peralatan rumah</a></li></ul></div>
+  <div><h3>Produk</h3><ul><li><a href="#produk" data-tab="Penapis air">Penapis air</a></li><li><a href="#produk" data-tab="Penapis udara">Penapis udara</a></li><li><a href="#produk" data-tab="Tilam">Tilam</a></li><li><a href="#rumah">Semua kategori</a></li></ul></div>
   <div><h3>PM Endang/Aisya</h3><div class="acts" style="margin-top:4px" data-pm="produk Coway"></div><p id="nombor" style="margin-top:12px"></p></div>
  </div>
  <p class="kecil">Harga dan promosi tertakluk kepada terma Coway dan boleh berubah, jadi sahkan sebelum mendaftar. Ini bukan laman web rasmi Coway Malaysia. Nama, gambar dan tanda dagangan produk adalah milik Coway.</p>
@@ -251,35 +252,49 @@ const PM = [
   { nama: "Aisya",  wa: "60107860993", papar: "010-786 0993" },
 ];
 /* Produk dalam slider hero */
-const HERO = ["ombak", "neon", "ais", "lombok3"];
+const HERO = ["iconice", "ombak", "lombok3", "sennoplus"];
 
-const AIR = "Penapis air", UDARA = "Penapis udara", RUMAH = "Rumah";
-/* id, kategori, nama, model, harga sebulan, ayat, ciri, kedudukan gambar */
+const AIR = "Penapis air", UDARA = "Penapis udara", TILAM = "Tilam", URUT = "Kerusi urut", ANGIN = "Aircond", DOBI = "Mesin basuh", AIS = "Peti ais";
+/* id, kategori, nama, model, harga sebulan (bermula dari), ayat, ciri */
 const P = [
+ ["iconice",AIR,"Icon Ice","",139,"Ais jernih dua saiz, air tulen, satu mesin.",["Simpan 1.1kg ais, cukup untuk 15 gelas","Ais siap dalam 12 minit","Sterilisasi UV 7 peringkat"]],
+ ["outdoor",AIR,"Outdoor Filter","POE-23A",60,"Tapis air dari punca, untuk seluruh rumah.",["Membran PVDF 0.01 mikron","Sesuai untuk tekanan air serendah 15psi","Bilasan automatik"]],
  ["villaem3",AIR,"Villaem 3","CHP-7320L",74,"Air panas, ambien dan sejuk untuk keluarga besar.",["Pensterilan UV automatik","Kunci penuh atau kunci air panas sahaja","Mod eko dan paip boleh tanggal"]],
  ["neon",AIR,"Neon","CHP-6210N",54,"Penapis air dengan lima pilihan warna.",["Air panas, ambien dan sejuk","Pensterilan UV automatik","Kunci keselamatan kanak-kanak"]],
  ["dazzie",AIR,"Dazzie","CHP-1201N",74,"Badan nipis, empat suhu panas sedia ditetapkan.",["45°C susu, 70°C teh, 85°C kopi, 98°C mi segera","Mod tidur selepas sejam tidak digunakan","Kunci keselamatan kanak-kanak"]],
  ["ais",AIR,"Ais","CHPI-7520L",120,"Ais batu dan air tulen dari satu mesin.",["Ais disimpan dalam tangki steril UV","Tetapan My Cup ikut isi padu cawan","Kunci ais dan kunci air panas"]],
  ["cinnamon",AIR,"Cinnamon","P-6320R",32,"Air ambien sahaja, pada harga paling rendah.",["Pam booster terbina dalam","Pilih isi padu dengan satu sentuhan","Ramping untuk semua jenis dapur"]],
  ["neoplus",AIR,"Neo Plus","CHP-264L",59,"Tangki kecil untuk 2 hingga 4 orang di rumah.",["Air panas, sejuk dan suhu bilik","Putar tombol, tolak tuas","Mod eko jimat elektrik"]],
- ["glaze",AIR,"Glaze","CHP-6310L",74,"Air sejuk berterusan untuk cuaca panas.",["Tangki sejuk dan suhu bilik berasingan","Satu sentuhan, tekan lama untuk aliran terus","Mod eko dan kunci kanak-kanak"]],
+ ["glaze",AIR,"Glaze","CHP-6310L",75,"Air sejuk berterusan untuk cuaca panas.",["Tangki sejuk dan suhu bilik berasingan","Satu sentuhan, tekan lama untuk aliran terus","Mod eko dan kunci kanak-kanak"]],
  ["ombak",AIR,"Ombak","CHP-7310R",90,"Suhu boleh laras, paling canggih dalam kelasnya.",["Pratetap suhu dan isi padu sendiri","Masih keluar air bila elektrik terputus","Paip tambahan untuk memasak, mod senyap"]],
  ["coreslim",AIR,"Core Slim","CHP-5731N",89,"Model berdiri yang ramping dengan tangki 12 liter.",["Air panas, sejuk dan suhu bilik","Dua pensterilan UV","Paip boleh tanggal, mudah dialih"]],
  ["coreplus",AIR,"Core Plus","CHP-5721L",93,"Model berdiri untuk pejabat dan rumah besar.",["Panel sentuh untuk suhu dan isi padu","Tinggi yang selesa, tak perlu membongkok","Roda tersembunyi dan dulang boleh tanggal"]],
  ["lucyplus",AIR,"Lucy Plus","CHPI-620L",150,"Model berdiri dengan ais, air panas dan air sejuk.",["Ais jatuh terus ke gelas tanpa disentuh","Pensterilan UV automatik","Aliran berterusan dan jimat kuasa"]],
- ["harry",AIR,"Harry","CHP-590N",83,"Model berdiri untuk ruang kecil dan sempit.",["Penapis Nanotrap Coway","Dail putar untuk suhu","Pensterilan UV automatik"]],
  ["studio",UDARA,"Studio","AP-1924A",49,"Rekaan paling nipis untuk bilik tidur utama.",["HEPA untuk debu halus dan bau","Sesuai juga untuk ruang tamu kecil"]],
  ["suite",UDARA,"Suite","AP-2524B",60,"Sedut udara 360° untuk ruang tamu besar.",["Dua lapis penapis HEPA","Sesuai juga untuk pejabat"]],
  ["atrium",UDARA,"Atrium","AP-3525I",89,"Tiga peringkat tapisan, depan dan belakang.",["Dua lapis penapis HEPA","Untuk ruang tamu besar dan pejabat"]],
- ["noble2",UDARA,"Noble 2","AP-2021A",95,"Bentuk menara kecil untuk bilik tidur.",["Penapisan empat peringkat","Tapak kecil, tak makan ruang"]],
- ["storm2",UDARA,"Storm 2","",60,"Penapis udara dan kipas dalam satu unit.",["Penapis HEPA","Sesuai untuk ruang tamu"]],
- ["lombok3",UDARA,"Lombok 3","AP-1520C",70,"Pilihan paling laris untuk keluarga.",["Fungsi anti-virus","Fungsi anti-bakteria"]],
- ["tuba",UDARA,"Tuba","",95,"Paling canggih dalam barisan penapis udara.",["Fungsi anti-virus dan anti-bakteria","Sesuai untuk keluarga"]],
- ["tilam",RUMAH,"Tilam Prime","Prime Series",80,"Tilam latex yang kekal sejuk dan sokong tulang belakang.",["Anti-alergi dan anti-habuk","Pembersihan profesional setiap 4 bulan","Kontrak 7 tahun"],"76% 50%"],
- ["aircond",RUMAH,"Aircond","1.0 HP Inverter",100,"Udara sejuk yang ditapis lima langkah.",["Penapis HEPA dan mod senyap","Servis setiap 6 bulan, termasuk semak gas","Kontrak 5 tahun, rebat RM10 hingga 18 bulan"],"20% 50%"],
- ["kerusi",RUMAH,"Kerusi Urut","",145,"Urutan seluruh badan di rumah sendiri.",["Lima teknik, termasuk shiatsu dan kneading","Servis setiap 6 bulan","Kontrak 5 tahun"],"62% 50%"],
- ["washer",RUMAH,"Washer Dryer","",94,"Basuh dan kering dalam satu mesin.",["AI Smart Wash dan sterilisasi UV","Pengeringan heat pump","Cuci drum setiap 4 bulan, kontrak 5 tahun"],"60% 50%"],
- ["petiais",RUMAH,"Peti Ais","Side-by-side",79,"Dua pintu luas untuk stok makanan sekeluarga.",["Kawalan kelembapan untuk hasil segar","Susunan ruang yang kemas","Lampu LED jimat tenaga"]],
+ ["noble2",UDARA,"Noble 2","AP-2023K",95,"Bentuk menara kecil untuk bilik tidur.",["Penapisan empat peringkat","Tapak kecil, tak makan ruang"]],
+ ["storm2",UDARA,"Storm 2","AP-1523D",55,"Penapis udara dan kipas dalam satu unit.",["Penapis HEPA","Sesuai untuk ruang tamu"]],
+ ["lombok3",UDARA,"Lombok 3","AP-1520C",65,"Pilihan paling laris untuk keluarga.",["Fungsi anti-virus","Fungsi anti-bakteria"]],
+ ["dehum",UDARA,"Dehumidifier 39L","AD-2325C",74,"Serap lembapan berlebihan sebelum kulapuk tumbuh.",["Hingga 39 liter lembapan dalam 24 jam","Kit pengering kasut dan almari","Teknologi inverter"]],
+ ["elite",TILAM,"Elite","BEREX",89,"Lapisan atas empuk 360mm dengan sokongan 9 zon.",["Latex asli 9 zon dan pocket spring","Perlindungan anti-bakteria dan anti-hama","Fabrik sejuk dan anti-statik"]],
+ ["prime2",TILAM,"Prime II","BEREX",70,"Latex asli dan pocket spring yang kekal sejuk.",["Pocket spring 7 zon, latex 5 zon","Topper boleh ditukar","Fabrik anti-statik"]],
+ ["primelite",TILAM,"Prime Lite","BEREX",49,"Tilam sederhana tegap pada harga paling rendah.",["Pocket spring 5 zon","Fabrik sejuk","Topper boleh ditanggalkan dan ditukar"]],
+ ["ecolite",TILAM,"Eco Lite","BEREX",99,"Busa padat dengan pocket spring untuk sokongan tegap.",["Permukaan sejuk","Kurang gegaran bila pasangan bergerak","Servis tilam setiap 4 bulan"]],
+ ["smart",TILAM,"Smart Mattress","S8+ dan S6+",325,"Tahap tegap boleh laras, kiri dan kanan berasingan.",["9 tahap ketegapan","Laras kepala, pinggang dan kaki","Regangan lembut (S8+ sahaja)"]],
+ ["mine",URUT,"Mine","MC-B02",105,"Kerusi urut kompak dengan roda tersembunyi.",["Kira-kira 24% lebih kecil","Trek SL dari leher ke peha","Urutan lutut atau betis"]],
+ ["kerusiurut",URUT,"Massage Chair","MC-ST01B",125,"Urutan seluruh badan, dari leher ke tapak kaki.",["Trek WL dengan penggelek 3D","Lima teknik urutan","Beg udara seluruh badan"]],
+ ["pebble",URUT,"Pebble","MC-C01",130,"Kerusi urut yang nampak macam perabot moden.",["Trek SL ergonomik","Sensor imbas badan","Urutan 3D hingga 7cm"]],
+ ["senno",URUT,"Senno","MC-DLX01",145,"Imbas kesihatan, kemudian sesuaikan urutan.",["Penggelek 4D dan 34 beg udara","Arahan suara","Haba di bahagian pinggang"]],
+ ["sennoplus",URUT,"Senno Plus","MC-LUX01",165,"Model penuh dengan urutan 4D dan 44 beg udara.",["Imbas kesihatan masa nyata","Haba di pinggang dan betis","Regangan buku lali 140°"]],
+ ["katilurut",URUT,"Massage Bed","MB-B01 dan MB-C01",235,"Baring dan nikmati urutan seluruh tulang belakang.",["Trek rata sepanjang 90cm","3 tahap haba, 12 tahap kekuatan","Penggelek 3D (Premium sahaja)"]],
+ ["pseries",ANGIN,"P-Series","1.5HP dan 2.0HP",90,"Penyejukan kuat dengan penarafan 5 bintang.",["Tiga lapis tapisan, termasuk HEPA","Sterilisasi UVC dan ioniser","Aliran udara 16 sudut, cuci sendiri"]],
+ ["fseries",ANGIN,"F-Series","Inverter",80,"Udara sejuk yang ditapis lima langkah.",["Penapis HEPA dan ion perak","Cuci sendiri dengan haba","Mod angin lembut, ayunan 4 arah"]],
+ ["wd12",DOBI,"Washer Dryer 12/9kg","CWD12-ST01",84,"Basuh 12kg, kering 9kg dalam satu mesin.",["6-Sense AI Wash","MicroBubble dan 8 gaya basuhan","5 mod pengeringan"]],
+ ["wd10",DOBI,"Washer Dryer 10/6kg","CWD10-ST01",74,"Basuh 10kg, kering 6kg untuk rumah lebih kecil.",["Mod Stains Pro untuk kotoran degil","Basuhan pantas 15 minit","5 mod pengeringan"]],
+ ["fl12",DOBI,"Front Load 12kg","CFW12-ST01",54,"Mesin basuh muatan besar, muat cadar saiz king.",["6-Sense AI Wash","Steam Refresh untuk bakteria dan hama","Waranti motor 10 tahun"]],
+ ["multidoor",AIS,"Multi-Door 551L","CR551-MDR01",94,"Tukar ruang sejuk jadi beku bila perlu.",["Zon boleh tukar, 5°C hingga -20°C","Triple inverter","Empat pintu, 551 liter"]],
+ ["sidebyside",AIS,"Side-by-Side 715L","CR715-SBS01",79,"Ruang 715 liter untuk keluarga besar.",["Kawalan kelembapan untuk hasil segar","Double inverter","Empat mod suhu pintar"]],
 ];
 const ikon = (n) => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const pm = (produk, kelas = ["gold", ""], ik = true) => PM.map((o, i) => {
@@ -289,14 +304,15 @@ const pm = (produk, kelas = ["gold", ""], ik = true) => PM.map((o, i) => {
 const $ = id => document.getElementById(id);
 const rm = (n) => `<p class="rm">RM${n}<small>/bulan</small></p>`;
 const senarai = c => `<ul>${c.map(x => `<li>${x}</li>`).join("")}</ul>`;
-const kaki = (p) => `${rm(p[4])}<p class="promo">${p[1] === AIR ? "Diskaun 50% selama 6 bulan" : "Harga promosi"}</p><p class="tanya">Berminat? PM Endang/Aisya</p><div class="pm">${pm("Coway " + p[2], ["gold", ""], false)}</div>`;
+const kaki = (p) => `${rm(p[4])}<p class="promo">Harga bermula, termasuk SST</p><p class="tanya">Berminat? PM Endang/Aisya</p><div class="pm">${pm("Coway " + p[2], ["gold", ""], false)}</div>`;
 
 for (const e of document.querySelectorAll("[data-pm]")) e.innerHTML = pm(e.dataset.pm);
 document.querySelector("#hero .track").insertAdjacentHTML("beforeend", HERO.map(id => P.find(p => p[0] === id)).map(p =>
   `<div class="h"><div><h2>${p[2]}</h2><p class="rm">RM${p[4]}<small>/bulan</small></p><p>${p[5]}</p><div class="acts">${pm("Coway " + p[2])}</div></div><div class="stage"><img src="img/${p[0]}.webp" alt="${p[1]} Coway ${p[2]}" loading="lazy"></div></div>`).join(""));
-$("lagi").innerHTML = P.filter(p => p[1] === RUMAH).map(p =>
-  `<article class="home"><img src="img/${p[0]}.webp" alt="${p[2]} Coway" loading="lazy" style="object-position:${p[7] || "50% 30%"}"><div><h3>${p[2]}</h3><p class="ayat">${p[5]}</p>${senarai(p[6])}${kaki(p)}</div></article>`).join("");
-
+$("lagi").innerHTML = [["tilam",TILAM,"76% 50%"],["kerusi",URUT,"62% 50%"],["aircond",ANGIN,"20% 50%"],["washer",DOBI,"60% 50%"],["petiais",AIS,"50% 25%"]].map(([g, k, pos]) => {
+  const x = P.filter(p => p[1] === k);
+  return `<a class="home" href="#produk" data-tab="${k}"><img src="img/${g}.webp" alt="" loading="lazy" style="object-position:${pos}"><div><h3>${k}</h3><p>${x.length} model, dari RM${Math.min(...x.map(p => p[4]))} sebulan</p></div></a>`;
+}).join("");
 $("nombor").innerHTML = PM.filter(o => o.papar).map(o => `${o.nama}: ${o.papar}`).join("<br>");
 
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
@@ -319,17 +335,19 @@ for (const s of document.querySelectorAll("[data-slider]")) {
   t.addEventListener("scroll", kemas, { passive: true });
   ulang.push(kemas);
 }
-const KAT = [AIR, UDARA];
+const KAT = [AIR, UDARA, TILAM, URUT, ANGIN, DOBI, AIS];
 $("tabs").innerHTML = KAT.map(k => `<button>${k}</button>`).join("");
 const pilih = i => {
   [...$("tabs").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
   $("kad").innerHTML = P.filter(p => p[1] === KAT[i]).map(p =>
-    `<article class="card"><img src="img/${p[0]}.webp" alt="${p[1]} Coway ${p[2]}" loading="lazy"><h3>${p[2]}</h3><p class="ayat">${p[5]}</p>${senarai(p[6])}${kaki(p)}</article>`).join("");
+    `<article class="card"><img src="img/${p[0]}.webp" alt="${p[1]} Coway ${p[2]}" loading="lazy"><h3>${p[2]}</h3><p class="model">${p[3]}</p><p class="ayat">${p[5]}</p>${senarai(p[6])}${kaki(p)}</article>`).join("");
   $("kad").scrollLeft = 0;
+  const t = $("tabs"), b = t.children[i];
+  t.scrollTo({ left: b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "instant" : "smooth" });
   ulang.forEach(f => f());
 };
 $("tabs").onclick = e => { const i = [...$("tabs").children].indexOf(e.target); if (i >= 0) pilih(i); };
-for (const l of document.querySelectorAll("[data-tab]")) l.addEventListener("click", () => pilih(+l.dataset.tab));
+for (const l of document.querySelectorAll("[data-tab]")) l.addEventListener("click", () => pilih(KAT.indexOf(l.dataset.tab)));
 const ro = new ResizeObserver(() => ulang.forEach(f => f())); ro.observe(document.body);
 pilih(0);
 }
