@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Coway Endang & Aisya</title>
+<meta name="claude:search" content="Laman web slider untuk 24 produk Coway: penapis air, penapis udara dan peralatan rumah, dengan harga bulanan dan ciri. Leret kad produk dan PM Endang atau Aisya melalui WhatsApp. Rekaan jalur biru diraja dengan aksen emas. Katalog produk, landing page, product carousel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Urbanist;src:url(fonts/urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--deep:#04225c;--mid:#063680;--royal:#0a479c;--card:#052a6b;--btn:#1668cf;--gold:#f0ad58;--line:#5d8fd6;--soft:#cfe0fa;--gut:max(16px,calc(50vw - 610px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--deep);color:#fff;font:500 16px/1.5 Urbanist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:6px;border:1px solid var(--line);font-weight:700;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.btn:hover{background:#ffffff1f}
+.gold{background:var(--gold);border-color:var(--gold);color:#071f4d}.gold:hover{background:#ffc67d}
+.blue{background:var(--btn);border-color:var(--btn)}.blue:hover{background:#0f56b2}
+.art{position:absolute;fill:none;stroke:#7fb0f5;stroke-width:1.4;opacity:.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+header{position:sticky;top:0;z-index:9;background:var(--deep);padding:8px var(--gut);display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;line-height:1.1;margin-right:auto}
+.face{width:52px;height:52px;border-radius:50%;background:#2f7fe0 url(img/kami.webp) 50% 22%/118% no-repeat;border:2px solid #fff;flex:none}
+header nav{display:flex;gap:4px}
+header nav a{padding:11px 12px;font-weight:650;border-radius:6px}
+header nav a:hover{color:var(--gold)}
+
+/* Hero slider */
+#hero{position:relative;background:radial-gradient(ellipse 60% 80% at 72% 45%,#1258b8,#07398a 60%,#05296a);overflow:clip}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.h{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding:0 max(var(--gut),84px);height:clamp(480px,66vh,600px)}
+.h h1,.h h2{font-size:clamp(38px,4.7vw,64px);line-height:1.05;font-weight:850;letter-spacing:-.015em;text-wrap:balance}
+.h h1::after,.h h2::after{content:"";display:block;width:58px;height:3px;background:var(--gold);margin:20px 0 14px}
+.h p{font-size:19px;color:var(--soft);max-width:36ch}
+.h .rm{font-size:36px;font-weight:850;color:#fff;line-height:1.2;margin-bottom:2px}.rm small{font-size:17px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.stage{position:relative;height:100%;display:flex;justify-content:center;align-items:flex-end}
+.stage::before,.stage::after{content:"";position:absolute;left:50%;translate:-50%;width:min(100%,560px);border-radius:50%}
+.stage::before{bottom:-26px;height:112px;background:#04296a;box-shadow:0 26px 0 #03205a}
+.stage::after{bottom:-8px;height:92px;background:linear-gradient(#2168c4,#0c469b)}
+.stage img{position:relative;z-index:1;height:80%;margin-bottom:36px;filter:drop-shadow(0 12px 10px #0217427a)}
+.h.kami .stage::before,.h.kami .stage::after{content:none}
+.h.kami .stage img{height:auto;max-height:94%;width:auto;max-width:100%;margin:0;filter:none;-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
+.stamp{position:absolute;z-index:2;right:-34px;top:7%;width:122px;height:122px;transform:rotate(-8deg);background:#06347fcc;border-radius:50%}
+.arrow{position:absolute;z-index:3;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;background:#052a6bcc}
+.arrow:hover{background:var(--btn)}.arrow:disabled{opacity:.3;cursor:default}
+.prev{left:max(12px,calc(50vw - 680px))}.next{right:max(12px,calc(50vw - 680px))}
+.dots{position:absolute;z-index:3;bottom:4px;left:50%;translate:-50%;display:flex}
+.dots button{width:30px;height:30px;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:5px;background:#9dc0f3;transition:width .2s}
+.dots [aria-current=true]::before{width:24px;background:var(--gold)}
+
+/* Jalur */
+.band{position:relative;padding:44px var(--gut) 50px;overflow:clip}
+.royal{background:var(--royal)}.mid{background:var(--mid)}.deep{background:var(--deep)}
+.top{text-align:center;margin-bottom:24px}
+.kick{color:var(--gold);font-weight:700}
+.top h2,.cerita h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:850;text-wrap:balance}
+.tabs{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--line);font-weight:700}
+.tabs [aria-pressed=true]{background:#fff;color:#06347f;border-color:#fff}
+.wrap{position:relative}
+.wrap .track{gap:16px;padding:3px;margin:-3px}
+.card{flex:0 0 calc((100% - 64px)/5);scroll-snap-align:start;scroll-margin-left:3px;background:linear-gradient(#0a3f8f,var(--card) 45%);border:1px solid #3f74c2;border-radius:10px;padding:18px 14px 14px;display:flex;flex-direction:column;text-align:center}
+.card>img{height:178px;width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 7px 6px #02174280);margin-bottom:14px}
+.card h3{font-size:22px;font-weight:800;line-height:1.15}
+.card .ayat{color:#ffd9a6;font-size:15px;line-height:1.35;margin-top:4px;text-wrap:balance}
+.card ul{color:var(--soft);font-size:14.5px;line-height:1.35;margin:10px 0 12px;display:grid;gap:5px}
+.card .rm{margin-top:auto;font-size:31px;font-weight:850;line-height:1.1}.card .rm small{font-size:15px}
+.promo{font-size:14px;color:var(--soft)}
+.tanya{font-size:14px;font-weight:700;margin-top:10px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.pm .btn{min-height:44px;padding:0 4px;font-size:14.5px;gap:6px}
+.wrap .prev{left:max(-62px,calc(610px - 50vw + 6px))}.wrap .next{right:max(-62px,calc(610px - 50vw + 6px))}
+
+.cerita{background:var(--deep);display:grid;grid-template-columns:44% minmax(0,1fr);position:relative;overflow:clip}
+.cerita>img{width:100%;height:100%;max-height:430px;object-fit:cover;object-position:50% 20%;display:block}
+.cerita>div{position:relative;z-index:1;padding:48px var(--gut) 48px 48px;align-self:center}
+.cerita p+p,.cerita h2+p{margin-top:12px;color:var(--soft);font-size:18px;max-width:50ch}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.why li{display:flex;gap:14px;padding:4px 20px;border-left:1px solid var(--line)}.why li:first-child{border:0;padding-left:0}
+.why span{width:62px;height:62px;border-radius:50%;border:1.5px solid #fff;background:var(--card);display:grid;place-items:center;flex:none;color:var(--gold)}
+.why span svg{width:29px;height:29px}
+.why h3{font-size:18px;line-height:1.25}.why p{color:var(--soft);font-size:15px;line-height:1.4;margin-top:3px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1000px;margin:auto;position:relative}
+.steps li{background:#fff;color:#0b2454;border-radius:10px;padding:20px 22px}
+.steps h3{font-size:20px;line-height:1.25;color:#06347f}.steps p{margin-top:4px}
+.home{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;scroll-margin-left:3px;background:var(--card);border:1px solid #3f74c2;border-radius:10px;overflow:clip;display:flex;flex-direction:column}
+.home>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.home>div{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.home h3{font-size:23px;line-height:1.15}
+.home .ayat{color:#ffd9a6;margin-top:4px}
+.home ul{color:var(--soft);font-size:15px;margin:8px 0 14px;display:grid;gap:3px}
+.home .rm{margin-top:auto;font-size:31px;font-weight:850;line-height:1.1}.home .rm small{font-size:15px}
+footer{background:#021a49;padding:40px var(--gut) 28px}
+.f{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:28px}
+footer h3{font-size:16px;margin-bottom:8px}
+footer li a{display:inline-block;padding:5px 0;color:var(--soft)}footer li a:hover{color:var(--gold)}
+footer .logo{margin-bottom:12px}footer .f p{color:var(--soft);max-width:30ch}
+.kecil{border-top:1px solid #24539c;margin-top:28px;padding-top:16px;color:var(--soft);font-size:14px}
+
+@media(max-width:1330px){.wrap .arrow{top:108px}.cerita .art{opacity:.14}.wrap .prev{left:-12px}.wrap .next{right:-12px}}
+@media(max-width:1080px){.card{flex-basis:calc((100% - 32px)/3)}.why{grid-template-columns:1fr 1fr;gap:26px 0}.why li:nth-child(3){border:0;padding-left:0}.stamp{width:100px;height:100px}}
+@media(max-width:820px){
+ header nav{display:none}
+ .h{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;padding:30px var(--gut) 34px;gap:10px;align-items:start}
+ .h>div:first-child{padding:0}
+ .h h1,.h h2{font-size:clamp(34px,9.6vw,52px)}.h h1::after,.h h2::after{margin:14px 0 10px}
+ .h p{font-size:17px}.acts{margin-top:16px}
+ .stage{height:auto;min-height:320px;align-self:end}
+ .stage img{height:270px}
+ .h.kami .stage{margin-bottom:-34px}.h.kami .stage img{max-height:380px}
+ #hero>.arrow{top:auto;bottom:130px}
+ .cerita{grid-template-columns:minmax(0,1fr)}.cerita>img{max-height:none;aspect-ratio:5/4;height:auto}
+ .cerita>div{padding:30px 16px 38px}
+ .home{flex-basis:calc((100% - 16px)/2)}
+ .steps{grid-template-columns:minmax(0,1fr);gap:12px}
+ .f{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .card{flex-basis:78%}.home{flex-basis:86%}.card>img{height:200px}
+ .pm .btn{font-size:16px}
+ .acts .btn{flex:1;padding:0 12px}
+ .why{grid-template-columns:minmax(0,1fr);gap:18px}.why li,.why li:first-child,.why li:nth-child(3){border:0;padding:0}
+ .stamp{width:84px;height:84px;top:-14px;right:auto;left:-6px}.cerita .art{display:none}.f>div:first-child,.f>div:last-child{grid-column:1/-1}.f .acts{max-width:360px}header .btn{font-size:15px}
+ .wrap .arrow{top:120px}
+ .logo{font-size:17px}header{gap:8px}header .btn{padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.5Z"/></symbol>
+<symbol id="ka" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="ki" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="titis" viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.500 10 12 3 12 3Z"/><path d="M9 15a3 3 0 0 0 2.500 2.800"/></symbol>
+<symbol id="lori" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="alat" viewBox="0 0 24 24"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.700-1.200L17 8.500l1 2 2.700-1A4.500 4.500 0 0 1 14.800 14L8 20.500a2.100 2.100 0 0 1-3-3L11.500 11a4.500 4.500 0 0 1 3-4.500Z"/></symbol>
+<symbol id="perisai" viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.700 3.200 8 7.500 9.500 4.300-1.500 7.500-4.800 7.500-9.500V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></symbol>
+<symbol id="duit" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/><path d="M6 9.500v5M18 9.500v5"/></symbol>
+<symbol id="mesin" viewBox="0 0 160 220"><path d="M22 14h116v76H22zM34 90v106M126 90v106M18 196h124v12H18zM66 90v10h28V90"/><circle cx="80" cy="58" r="12"/><path d="M38 34h20M66 34h20M94 34h26M62 196l5-44h26l5 44M65 168h30M80 108v30"/></symbol>
+<symbol id="air" viewBox="0 0 200 160"><path d="M60 14s34 40 34 66a34 34 0 0 1-68 0c0-26 34-66 34-66ZM42 84a18 18 0 0 0 16 18M140 50s22 26 22 43a22 22 0 0 1-44 0c0-17 22-43 22-43ZM6 140c16-12 30-12 46 0s30 12 46 0 30-12 46 0 30 12 46 0"/></symbol>
+</defs></svg>
+
+<header>
+ <a class="logo" href="#utama"><span class="face"></span>Coway<br>Endang &amp; Aisya</a>
+ <nav aria-label="Menu utama"><a href="#produk">Produk</a><a href="#kami">Tentang kami</a><a href="#kenapa">Kenapa Coway</a><a href="#rumah">Rumah</a></nav>
+ <a class="btn blue" href="#hubungi"><svg class="i" aria-hidden="true"><use href="#wa"/></svg>PM kami</a>
+</header>
+
+<main>
+<section id="utama">
+<div id="hero" data-slider aria-roledescription="carousel" aria-label="Pilihan utama">
+ <svg class="art" style="left:-20px;bottom:-10px;width:210px;height:170px" aria-hidden="true"><use href="#air"/></svg>
+ <svg class="art" style="right:10px;bottom:20px;width:150px;height:210px" aria-hidden="true"><use href="#mesin"/></svg>
+ <div class="track" tabindex="0" aria-label="Leret untuk pilihan utama">
+  <div class="h kami">
+   <div><h1>Air bersih di rumah, mudah dengan kami</h1><p>Pasang percuma, servis berkala, tiada deposit. PM Endang/Aisya untuk mula.</p><div class="acts" data-pm="produk Coway"></div></div>
+   <div class="stage"><img src="img/kami.webp" alt="Endang dan Aisya" width="1000" height="914">
+    <svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="Pasang percuma, tiada deposit"><circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="60" cy="60" r="35" fill="none" stroke="#fff"/><path id="a1" d="M17 60a43 43 0 0 1 86 0" fill="none"/><path id="a2" d="M10 60a50 50 0 0 0 100 0" fill="none"/><g fill="#fff" font-size="11.500" font-weight="800" text-anchor="middle"><text><textPath href="#a1" startOffset="50%">Pasang percuma</textPath></text><text><textPath href="#a2" startOffset="50%">Tiada deposit</textPath></text></g><g fill="none" stroke="#f0ad58" stroke-width="2"><use href="#titis" x="40" y="39" width="40" height="40"/></g></svg>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band royal" id="produk">
+ <div class="top"><p class="kick">Pilihan produk</p><h2>Penapis Coway untuk setiap ruang</h2><div class="tabs" id="tabs"></div></div>
+ <div class="wrap" data-slider><div class="track" id="kad" tabindex="0" aria-label="Leret untuk lihat produk"></div></div>
+</section>
+
+<section class="cerita" id="kami">
+ <img src="img/kami-foto.webp" alt="Endang dan Aisya berpakaian sut" loading="lazy" width="1000" height="914">
+ <svg class="art" style="right:4%;top:14%;width:220px;height:300px" aria-hidden="true"><use href="#mesin"/></svg>
+ <div><p class="kick">Tentang kami</p><h2>Endang &amp; Aisya sedia bantu anda</h2><p>Beritahu kami berapa orang di rumah, saiz ruang dan bajet bulanan. Kami cadangkan model yang sesuai, kemudian uruskan pendaftaran dan tarikh pemasangan.</p><div class="acts" data-pm="produk Coway"></div></div>
+</section>
+
+<section class="band royal" id="kenapa">
+ <div class="top"><p class="kick">Kenapa Coway</p><h2>Bayar bulanan, servis diuruskan</h2></div>
+ <ul class="why">
+  <li><span><svg class="i" aria-hidden="true"><use href="#duit"/></svg></span><div><h3>Tiada deposit</h3><p>Daftar percuma, tanpa bayaran pendahuluan.</p></div></li>
+  <li><span><svg class="i" aria-hidden="true"><use href="#lori"/></svg></span><div><h3>Pasang percuma</h3><p>Seluruh Malaysia, biasanya 24 hingga 48 jam selepas disahkan.</p></div></li>
+  <li><span><svg class="i" aria-hidden="true"><use href="#alat"/></svg></span><div><h3>Servis berkala</h3><p>CODY datang cuci, tukar penapis dan periksa unit.</p></div></li>
+  <li><span><svg class="i" aria-hidden="true"><use href="#perisai"/></svg></span><div><h3>Waranti sepanjang kontrak</h3><p>Alat ganti ditanggung. Tamat kontrak, produk milik anda.</p></div></li>
+ </ul>
+</section>
+
+<section class="band deep">
+ <svg class="art" style="right:1%;bottom:-12px;width:190px;height:150px" aria-hidden="true"><use href="#air"/></svg>
+ <div class="top"><p class="kick">Cara daftar</p><h2>Tiga langkah sahaja</h2></div>
+ <ol class="steps" style="list-style:none;padding:0;margin-block:0">
+  <li><h3>Pilih produk</h3><p>Leret kad di atas dan bandingkan harga bulanan.</p></li>
+  <li><h3>PM Endang/Aisya</h3><p>Nama produk dah siap ditulis dalam mesej WhatsApp.</p></li>
+  <li><h3>Tetapkan pemasangan</h3><p>Sahkan pendaftaran dan pilih tarikh yang sesuai.</p></li>
+ </ol>
+</section>
+
+<section class="band royal" id="rumah">
+ <div class="top"><p class="kick">Untuk seluruh rumah</p><h2>Lagi produk Coway</h2></div>
+ <div class="wrap" data-slider><div class="track" id="lagi" tabindex="0" aria-label="Leret untuk lihat produk rumah"></div></div>
+</section>
+</main>
+
+<footer id="hubungi">
+ <div class="f">
+  <div><a class="logo" href="#utama"><span class="face"></span>Coway<br>Endang &amp; Aisya</a><p>Penapis air, penapis udara dan peralatan rumah dengan bayaran bulanan.</p></div>
+  <div><h3>Pautan</h3><ul><li><a href="#utama">Utama</a></li><li><a href="#kami">Tentang kami</a></li><li><a href="#kenapa">Kenapa Coway</a></li></ul></div>
+  <div><h3>Produk</h3><ul><li><a href="#produk" data-tab="0">Penapis air</a></li><li><a href="#produk" data-tab="1">Penapis udara</a></li><li><a href="#rumah">Peralatan rumah</a></li></ul></div>
+  <div><h3>PM Endang/Aisya</h3><div class="acts" style="margin-top:4px" data-pm="produk Coway"></div></div>
+ </div>
+ <p class="kecil">Harga dan promosi tertakluk kepada terma Coway dan boleh berubah, jadi sahkan sebelum mendaftar. Ini bukan laman web rasmi Coway Malaysia. Nama, gambar dan tanda dagangan produk adalah milik Coway.</p>
+</footer>
+
+<script>
+{
+/* ====== TUKAR DI SINI ======
+   Nombor WhatsApp: kod negara, tanpa + atau sengkang. Contoh "60123456789".
+   Kalau kosong, WhatsApp akan minta pelanggan pilih penerima sendiri. */
+const PM = [
+  { nama: "Endang", wa: "" },
+  { nama: "Aisya",  wa: "" },
+];
+/* Produk dalam slider hero */
+const HERO = ["ombak", "neon", "ais", "lombok3"];
+
+const AIR = "Penapis air", UDARA = "Penapis udara", RUMAH = "Rumah";
+/* id, kategori, nama, model, harga sebulan, ayat, ciri, kedudukan gambar */
+const P = [
+ ["villaem3",AIR,"Villaem 3","CHP-7320L",74,"Air panas, ambien dan sejuk untuk keluarga besar.",["Pensterilan UV automatik","Kunci penuh atau kunci air panas sahaja","Mod eko dan paip boleh tanggal"]],
+ ["neon",AIR,"Neon","CHP-6210N",54,"Penapis air dengan lima pilihan warna.",["Air panas, ambien dan sejuk","Pensterilan UV automatik","Kunci keselamatan kanak-kanak"]],
+ ["dazzie",AIR,"Dazzie","CHP-1201N",74,"Badan nipis, empat suhu panas sedia ditetapkan.",["45°C susu, 70°C teh, 85°C kopi, 98°C mi segera","Mod tidur selepas sejam tidak digunakan","Kunci keselamatan kanak-kanak"]],
+ ["ais",AIR,"Ais","CHPI-7520L",120,"Ais batu dan air tulen dari satu mesin.",["Ais disimpan dalam tangki steril UV","Tetapan My Cup ikut isi padu cawan","Kunci ais dan kunci air panas"]],
+ ["cinnamon",AIR,"Cinnamon","P-6320R",32,"Air ambien sahaja, pada harga paling rendah.",["Pam booster terbina dalam","Pilih isi padu dengan satu sentuhan","Ramping untuk semua jenis dapur"]],
+ ["neoplus",AIR,"Neo Plus","CHP-264L",59,"Tangki kecil untuk 2 hingga 4 orang di rumah.",["Air panas, sejuk dan suhu bilik","Putar tombol, tolak tuas","Mod eko jimat elektrik"]],
+ ["glaze",AIR,"Glaze","CHP-6310L",74,"Air sejuk berterusan untuk cuaca panas.",["Tangki sejuk dan suhu bilik berasingan","Satu sentuhan, tekan lama untuk aliran terus","Mod eko dan kunci kanak-kanak"]],
+ ["ombak",AIR,"Ombak","CHP-7310R",90,"Suhu boleh laras, paling canggih dalam kelasnya.",["Pratetap suhu dan isi padu sendiri","Masih keluar air bila elektrik terputus","Paip tambahan untuk memasak, mod senyap"]],
+ ["coreslim",AIR,"Core Slim","CHP-5731N",89,"Model berdiri yang ramping dengan tangki 12 liter.",["Air panas, sejuk dan suhu bilik","Dua pensterilan UV","Paip boleh tanggal, mudah dialih"]],
+ ["coreplus",AIR,"Core Plus","CHP-5721L",93,"Model berdiri untuk pejabat dan rumah besar.",["Panel sentuh untuk suhu dan isi padu","Tinggi yang selesa, tak perlu membongkok","Roda tersembunyi dan dulang boleh tanggal"]],
+ ["lucyplus",AIR,"Lucy Plus","CHPI-620L",150,"Model berdiri dengan ais, air panas dan air sejuk.",["Ais jatuh terus ke gelas tanpa disentuh","Pensterilan UV automatik","Aliran berterusan dan jimat kuasa"]],
+ ["harry",AIR,"Harry","CHP-590N",83,"Model berdiri untuk ruang kecil dan sempit.",["Penapis Nanotrap Coway","Dail putar untuk suhu","Pensterilan UV automatik"]],
+ ["studio",UDARA,"Studio","AP-1924A",49,"Rekaan paling nipis untuk bilik tidur utama.",["HEPA untuk debu halus dan bau","Sesuai juga untuk ruang tamu kecil"]],
+ ["suite",UDARA,"Suite","AP-2524B",60,"Sedut udara 360° untuk ruang tamu besar.",["Dua lapis penapis HEPA","Sesuai juga untuk pejabat"]],
+ ["atrium",UDARA,"Atrium","AP-3525I",89,"Tiga peringkat tapisan, depan dan belakang.",["Dua lapis penapis HEPA","Untuk ruang tamu besar dan pejabat"]],
+ ["noble2",UDARA,"Noble 2","AP-2021A",95,"Bentuk menara kecil untuk bilik tidur.",["Penapisan empat peringkat","Tapak kecil, tak makan ruang"]],
+ ["storm2",UDARA,"Storm 2","",60,"Penapis udara dan kipas dalam satu unit.",["Penapis HEPA","Sesuai untuk ruang tamu"]],
+ ["lombok3",UDARA,"Lombok 3","AP-1520C",70,"Pilihan paling laris untuk keluarga.",["Fungsi anti-virus","Fungsi anti-bakteria"]],
+ ["tuba",UDARA,"Tuba","",95,"Paling canggih dalam barisan penapis udara.",["Fungsi anti-virus dan anti-bakteria","Sesuai untuk keluarga"]],
+ ["tilam",RUMAH,"Tilam Prime","Prime Series",80,"Tilam latex yang kekal sejuk dan sokong tulang belakang.",["Anti-alergi dan anti-habuk","Pembersihan profesional setiap 4 bulan","Kontrak 7 tahun"],"76% 50%"],
+ ["aircond",RUMAH,"Aircond","1.0 HP Inverter",100,"Udara sejuk yang ditapis lima langkah.",["Penapis HEPA dan mod senyap","Servis setiap 6 bulan, termasuk semak gas","Kontrak 5 tahun, rebat RM10 hingga 18 bulan"],"20% 50%"],
+ ["kerusi",RUMAH,"Kerusi Urut","",145,"Urutan seluruh badan di rumah sendiri.",["Lima teknik, termasuk shiatsu dan kneading","Servis setiap 6 bulan","Kontrak 5 tahun"],"62% 50%"],
+ ["washer",RUMAH,"Washer Dryer","",94,"Basuh dan kering dalam satu mesin.",["AI Smart Wash dan sterilisasi UV","Pengeringan heat pump","Cuci drum setiap 4 bulan, kontrak 5 tahun"],"60% 50%"],
+ ["petiais",RUMAH,"Peti Ais","Side-by-side",79,"Dua pintu luas untuk stok makanan sekeluarga.",["Kawalan kelembapan untuk hasil segar","Susunan ruang yang kemas","Lampu LED jimat tenaga"]],
+];
+const ikon = (n) => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const pm = (produk, kelas = ["gold", ""], ik = true) => PM.map((o, i) => {
+  const t = `Hai ${o.nama}, saya berminat dengan ${produk}. Boleh bagi info promosi?`;
+  return `<a class="btn ${kelas[i]}" href="https://wa.me/${o.wa}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener" aria-label="PM ${o.nama} di WhatsApp tentang ${produk}">${ik ? ikon("wa") : ""}PM ${o.nama}</a>`;
+}).join("");
+const $ = id => document.getElementById(id);
+const rm = (n) => `<p class="rm">RM${n}<small>/bulan</small></p>`;
+const senarai = c => `<ul>${c.map(x => `<li>${x}</li>`).join("")}</ul>`;
+const kaki = (p) => `${rm(p[4])}<p class="promo">${p[1] === AIR ? "Diskaun 50% selama 6 bulan" : "Harga promosi"}</p><p class="tanya">Berminat? PM Endang/Aisya</p><div class="pm">${pm("Coway " + p[2], ["gold", ""], false)}</div>`;
+
+for (const e of document.querySelectorAll("[data-pm]")) e.innerHTML = pm(e.dataset.pm);
+document.querySelector("#hero .track").insertAdjacentHTML("beforeend", HERO.map(id => P.find(p => p[0] === id)).map(p =>
+  `<div class="h"><div><h2>${p[2]}</h2><p class="rm">RM${p[4]}<small>/bulan</small></p><p>${p[5]}</p><div class="acts">${pm("Coway " + p[2])}</div></div><div class="stage"><img src="img/${p[0]}.webp" alt="${p[1]} Coway ${p[2]}" loading="lazy"></div></div>`).join(""));
+$("lagi").innerHTML = P.filter(p => p[1] === RUMAH).map(p =>
+  `<article class="home"><img src="img/${p[0]}.webp" alt="${p[2]} Coway" loading="lazy" style="object-position:${p[7] || "50% 30%"}"><div><h3>${p[2]}</h3><p class="ayat">${p[5]}</p>${senarai(p[6])}${kaki(p)}</div></article>`).join("");
+
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const ulang = [];
+for (const s of document.querySelectorAll("[data-slider]")) {
+  const t = s.querySelector(".track"), hero = s.id === "hero";
+  s.insertAdjacentHTML("beforeend", `<button class="arrow prev" aria-label="Sebelum">${ikon("ki")}</button><button class="arrow next" aria-label="Seterusnya">${ikon("ka")}</button>${hero ? '<div class="dots"></div>' : ""}`);
+  const a = s.querySelector(".prev"), b = s.querySelector(".next"), dots = s.querySelector(".dots");
+  if (hero) dots.innerHTML = [...t.children].map((_, i) => `<button aria-label="Slaid ${i + 1}"></button>`).join("");
+  const langkah = () => t.children[1].offsetLeft - t.children[0].offsetLeft;
+  const pergi = x => t.scrollTo({ left: x, behavior: calm.matches ? "instant" : "smooth" });
+  const gerak = d => { const w = langkah(), n = Math.max(1, Math.floor((t.clientWidth + 20) / w)); pergi((Math.round(t.scrollLeft / w) + d * n) * w); };
+  const kemas = () => {
+    a.disabled = t.scrollLeft < 4; b.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 4;
+    if (hero) { const i = Math.round(t.scrollLeft / t.clientWidth); [...dots.children].forEach((d, n) => d.setAttribute("aria-current", n === i)); [...t.children].forEach((d, n) => d.inert = n !== i); }
+  };
+  a.onclick = () => gerak(-1); b.onclick = () => gerak(1);
+  if (hero) dots.onclick = e => { const i = [...dots.children].indexOf(e.target); if (i >= 0) pergi(i * t.clientWidth); };
+  t.addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); gerak(d); } });
+  t.addEventListener("scroll", kemas, { passive: true });
+  ulang.push(kemas);
+}
+const KAT = [AIR, UDARA];
+$("tabs").innerHTML = KAT.map(k => `<button>${k}</button>`).join("");
+const pilih = i => {
+  [...$("tabs").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  $("kad").innerHTML = P.filter(p => p[1] === KAT[i]).map(p =>
+    `<article class="card"><img src="img/${p[0]}.webp" alt="${p[1]} Coway ${p[2]}" loading="lazy"><h3>${p[2]}</h3><p class="ayat">${p[5]}</p>${senarai(p[6])}${kaki(p)}</article>`).join("");
+  $("kad").scrollLeft = 0;
+  ulang.forEach(f => f());
+};
+$("tabs").onclick = e => { const i = [...$("tabs").children].indexOf(e.target); if (i >= 0) pilih(i); };
+for (const l of document.querySelectorAll("[data-tab]")) l.addEventListener("click", () => pilih(+l.dataset.tab));
+const ro = new ResizeObserver(() => ulang.forEach(f => f())); ro.observe(document.body);
+pilih(0);
+}
+</script>
+</body>
+</html>
